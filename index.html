@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff7f9">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sugar Nail">
+<title>Sugar Nail · หลังร้าน</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23d9577f'/%3E%3Cpath d='M22 44c0-10 4-24 10-24s10 14 10 24c0 4-4 6-10 6s-10-2-10-6z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Prompt:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf4f1; --paper:#fffdfb; --ink:#3a1d2b; --ink2:#7b5b69; --line:#efdfe3;
+  --rose:#d9577f; --rose2:#f7d3de; --rose3:#fdeef3; --gold:#b98a43; --gold2:#f6ead6;
+  --ok:#2f8a5b; --ok2:#e1f4e9; --warn:#c07a12; --warn2:#fdf0d9; --bad:#b93a56; --bad2:#fbe3e8; --mute2:#f1ecee;
+  --r:20px; --shadow:0 1px 2px rgba(58,29,43,.05),0 8px 24px -12px rgba(58,29,43,.18);
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Thai",system-ui,sans-serif}
+h1,h2,h3,.disp,button,.tab,.chip,.num{font-family:Prompt,"IBM Plex Sans Thai",sans-serif}
+button{font-size:15px;cursor:pointer;border:0;background:none;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+input,select,textarea{font:inherit;color:inherit}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- login ---------- */
+#login{min-height:100dvh;display:grid;place-items:center;padding:28px 18px;background:
+  radial-gradient(1200px 500px at 50% -10%,#f9dbe5 0%,transparent 60%),var(--bg)}
+.lcard{width:min(380px,100%);text-align:center}
+.mark{width:64px;height:64px;border-radius:20px;background:var(--rose);display:grid;place-items:center;margin:0 auto 14px;box-shadow:0 12px 30px -10px rgba(217,87,127,.6)}
+.lcard h1{font-size:28px;margin:0;font-weight:600;letter-spacing:-.01em}
+.lcard p{margin:4px 0 22px;color:var(--ink2)}
+.dots{display:flex;justify-content:center;gap:12px;height:20px;margin-bottom:8px}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--rose);transition:.15s}
+.dots i.on{background:var(--rose)}
+.lerr{min-height:24px;color:var(--bad);font-size:14px;margin-bottom:8px}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pad button{height:68px;border-radius:18px;background:var(--paper);font-size:26px;font-weight:500;box-shadow:var(--shadow);transition:transform .08s}
+.pad button:active{transform:scale(.96);background:var(--rose3)}
+.pad .ghost{background:transparent;box-shadow:none;font-size:15px;color:var(--ink2)}
+.remember{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:18px;color:var(--ink2);font-size:14px}
+.remember input{width:18px;height:18px;accent-color:var(--rose)}
+.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+
+/* ---------- app shell ---------- */
+.top{position:sticky;top:0;z-index:20;background:rgba(251,244,241,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font:600 18px Prompt,sans-serif;margin-right:auto}
+.brand .mark{width:36px;height:36px;border-radius:11px;margin:0;box-shadow:none}
+.brand small{display:block;font:400 12px "IBM Plex Sans Thai",sans-serif;color:var(--ink2);margin-top:-2px}
+.live{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink2)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(47,138,91,.5);animation:pulse 2s infinite}
+.live.off i{background:var(--bad);animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(47,138,91,0)}100%{box-shadow:0 0 0 0 rgba(47,138,91,0)}}
+.iconbtn{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--paper);box-shadow:var(--shadow)}
+.iconbtn svg{width:20px;height:20px}
+.who{font-size:13px;color:var(--ink2);text-align:right;line-height:1.2}
+.who b{display:block;color:var(--ink);font:500 14px Prompt,sans-serif}
+
+main{max-width:1180px;margin:0 auto;padding:22px 18px calc(110px + var(--safe-b))}
+.hello{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 20px;margin-bottom:18px}
+.hello h2{margin:0;font-size:clamp(26px,4.4vw,38px);line-height:1.1;font-weight:600;letter-spacing:-.015em}
+.hello p{margin:4px 0 0;color:var(--ink2)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{height:44px;padding:0 16px;border-radius:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px;background:var(--paper);box-shadow:var(--shadow)}
+.btn.primary{background:var(--rose);color:#fff;box-shadow:0 10px 24px -12px rgba(217,87,127,.8)}
+.btn svg{width:18px;height:18px}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.stat{background:var(--paper);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow);text-align:left;position:relative;overflow:hidden}
+.stat .num{font-size:clamp(30px,5vw,40px);font-weight:600;line-height:1}
+.stat .lbl{font-size:14px;color:var(--ink2);margin-top:6px}
+.stat.rose{background:linear-gradient(135deg,#de6a8e,#c94671);color:#fff}
+.stat.rose .lbl{color:rgba(255,255,255,.88)}
+.stat.alert .num{color:var(--warn)}
+.stat.alert.has::after{content:"";position:absolute;top:14px;right:14px;width:10px;height:10px;border-radius:50%;background:var(--warn);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+
+.tabs{display:flex;gap:6px;background:var(--mute2);padding:5px;border-radius:16px;width:fit-content;max-width:100%;overflow-x:auto;margin-bottom:16px}
+.tab{height:40px;padding:0 16px;border-radius:12px;font-weight:500;color:var(--ink2);white-space:nowrap;display:flex;align-items:center;gap:6px}
+.tab[aria-selected=true]{background:var(--paper);color:var(--ink);box-shadow:var(--shadow)}
+.tab .badge{min-width:20px;height:20px;border-radius:10px;background:var(--rose);color:#fff;font-size:12px;display:grid;place-items:center;padding:0 6px}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+.search{flex:1 1 240px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--paper);padding:0 14px 0 40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%237b5b69' stroke-width='2' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:13px center}
+.chip{height:36px;padding:0 14px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:14px;font-weight:500;color:var(--ink2)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* timeline */
+.day{display:flex;align-items:center;gap:10px;margin:22px 0 10px;font:600 15px Prompt,sans-serif;color:var(--gold)}
+.day::after{content:"";flex:1;height:1px;background:var(--line)}
+.day:first-child{margin-top:4px}
+.card{display:grid;grid-template-columns:78px minmax(0,1fr);gap:4px 16px;background:var(--paper);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow);margin-bottom:10px;border-left:5px solid var(--line);cursor:pointer;transition:transform .12s}
+.card:hover{transform:translateY(-1px)}
+.card.s-wait{border-left-color:var(--warn)}.card.s-ok{border-left-color:var(--ok)}.card.s-done{border-left-color:#c9bcc2;opacity:.78}.card.s-cancel{border-left-color:var(--bad);opacity:.6}
+.card.now{outline:2px solid var(--rose);outline-offset:-2px}
+.time{font:600 26px/1.05 Prompt,sans-serif}
+.time small{display:block;font:400 12px "IBM Plex Sans Thai",sans-serif;color:var(--ink2);margin-top:4px}
+.cname{font:600 18px Prompt,sans-serif;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.svc{margin-top:2px;overflow-wrap:anywhere}
+.meta{color:var(--ink2);font-size:14px;margin-top:4px;overflow-wrap:anywhere}
+.pill{font:500 12px Prompt,sans-serif;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.p-wait{background:var(--warn2);color:var(--warn)}.p-ok{background:var(--ok2);color:var(--ok)}.p-done{background:var(--mute2);color:var(--ink2)}.p-cancel{background:var(--bad2);color:var(--bad)}
+.p-src{background:var(--gold2);color:var(--gold)}
+.quick{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.qb{height:38px;padding:0 14px;border-radius:12px;font-weight:500;font-size:14px;display:inline-flex;align-items:center;gap:6px;background:var(--mute2)}
+.qb.ok{background:var(--ok);color:#fff}.qb.done{background:var(--ink);color:#fff}.qb.no{background:var(--bad2);color:var(--bad)}
+.qb.tel{background:var(--rose3);color:var(--rose);text-decoration:none}
+.empty{background:var(--paper);border:1.5px dashed var(--line);border-radius:var(--r);padding:36px 20px;text-align:center;color:var(--ink2)}
+.empty b{display:block;font:600 18px Prompt,sans-serif;color:var(--ink);margin-bottom:4px}
+
+/* chats */
+.chatlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.cl{background:var(--paper);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow);text-align:left;width:100%}
+.cl .row{display:flex;align-items:center;gap:12px}
+.av{width:42px;height:42px;border-radius:50%;background:var(--rose2);color:var(--rose);display:grid;place-items:center;font:600 17px Prompt,sans-serif;flex:none}
+.cl b{font:600 16px Prompt,sans-serif;display:block}
+.cl .last{color:var(--ink2);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:8px}
+
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgba(40,18,28,.36);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:41;background:var(--paper);box-shadow:0 -10px 40px rgba(40,18,28,.2);display:flex;flex-direction:column;transition:transform .25s cubic-bezier(.2,.8,.2,1);
+  left:0;right:0;bottom:0;max-height:92dvh;border-radius:26px 26px 0 0;transform:translateY(105%)}
+.sheet.open{transform:none}
+@media(min-width:900px){.sheet{left:auto;top:0;width:480px;max-height:none;border-radius:26px 0 0 26px;transform:translateX(105%)}}
+.sh-h{padding:18px 20px 12px;display:flex;align-items:start;gap:12px;border-bottom:1px solid var(--line)}
+.sh-h h3{margin:0;font-size:22px;font-weight:600;flex:1;line-height:1.2}
+.sh-h h3 small{display:block;font:400 14px "IBM Plex Sans Thai",sans-serif;color:var(--ink2);margin-top:4px}
+.sh-b{padding:16px 20px calc(24px + var(--safe-b));overflow-y:auto}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:10px 12px;margin:0 0 18px}
+.kv dt{color:var(--ink2);font-size:14px}.kv dd{margin:0;overflow-wrap:anywhere}
+.sect{font:600 14px Prompt,sans-serif;color:var(--gold);margin:20px 0 10px;letter-spacing:.02em}
+.bubbles{display:flex;flex-direction:column;gap:6px;background:var(--bg);border-radius:16px;padding:12px}
+.bb{max-width:86%;padding:8px 12px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.45}
+.bb.u{align-self:flex-end;background:#c8f0bf;border-bottom-right-radius:6px}
+.bb.a{align-self:flex-start;background:var(--paper);border-bottom-left-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.field{display:block;margin-bottom:12px}
+.field span{display:block;font-size:14px;color:var(--ink2);margin-bottom:4px}
+.field input,.field select,.field textarea{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;padding:10px 12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.notify{display:flex;gap:10px;align-items:center;background:var(--rose3);border-radius:14px;padding:12px 14px;margin:6px 0 14px;font-size:14px}
+.notify input{width:20px;height:20px;accent-color:var(--rose);flex:none}
+.bigacts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bigacts .qb{height:48px;justify-content:center;font-size:15px}
+
+/* bottom nav (mobile) */
+.fab{position:fixed;right:18px;bottom:calc(20px + var(--safe-b));z-index:30;height:56px;padding:0 22px;border-radius:18px;background:var(--rose);color:#fff;font:600 16px Prompt,sans-serif;display:flex;align-items:center;gap:8px;box-shadow:0 14px 30px -10px rgba(217,87,127,.85)}
+.fab svg{width:22px;height:22px}
+.toast{position:fixed;left:50%;top:76px;transform:translate(-50%,-20px);opacity:0;z-index:60;background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-size:15px;box-shadow:var(--shadow);transition:.25s;pointer-events:none;max-width:calc(100% - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.err{background:var(--bad2);color:var(--bad);border-radius:14px;padding:12px 16px;margin-bottom:14px}
+
+@media(max-width:720px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .who,.live span{display:none}
+  .card{grid-template-columns:62px minmax(0,1fr);padding:14px}
+  .time{font-size:21px}
+  .quick{grid-column:1/-1}
+  .hello .actions .btn span{display:none}
+}
+/* ---------- section nav ---------- */
+.snav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + var(--safe-b));z-index:35;display:flex;gap:4px;background:rgba(58,29,43,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:6px;border-radius:22px;box-shadow:0 18px 40px -14px rgba(40,18,28,.55)}
+.snav button{position:relative;z-index:1;height:48px;min-width:92px;padding:0 16px;border-radius:17px;color:rgba(255,255,255,.72);font:500 15px Prompt,sans-serif;display:flex;align-items:center;justify-content:center;gap:7px;transition:color .2s}
+.snav button svg{width:20px;height:20px}
+.snav button[aria-current=page]{color:#3a1d2b}
+.snav .ink{position:absolute;z-index:0;top:6px;bottom:6px;border-radius:17px;background:#fff;transition:left .35s cubic-bezier(.3,1.4,.5,1),width .35s cubic-bezier(.3,1.4,.5,1)}
+.has-snav main{padding-bottom:calc(150px + var(--safe-b))}
+.has-snav .fab{bottom:calc(86px + var(--safe-b))}
+.sec{animation:secIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes secIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(max-width:520px){.snav button{min-width:0;padding:0 14px}.snav{left:12px;right:12px;transform:none;justify-content:space-between}.snav button{flex:1}}
+
+/* ---------- money ---------- */
+.money-hero{position:relative;overflow:hidden;border-radius:28px;padding:26px 24px;color:#fff;background:linear-gradient(135deg,#3a1d2b 0%,#6b2c49 55%,#d9577f 130%);box-shadow:0 24px 50px -24px rgba(58,29,43,.7);margin-bottom:16px}
+.money-hero .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.35;animation:float 9s ease-in-out infinite}
+.money-hero .b1{width:220px;height:220px;right:-60px;top:-80px;background:radial-gradient(circle,#ffb5cb,transparent 70%)}
+.money-hero .b2{width:160px;height:160px;right:90px;bottom:-90px;background:radial-gradient(circle,#f3d39a,transparent 70%);animation-delay:-4s}
+@keyframes float{50%{transform:translate(-18px,14px) scale(1.08)}}
+.money-hero .lbl{font-size:14px;opacity:.85;position:relative}
+.money-hero .big{font:600 clamp(40px,8vw,64px)/1.05 Prompt,sans-serif;letter-spacing:-.02em;position:relative;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.money-hero .big small{font-size:.42em;font-weight:500;opacity:.8;margin-left:6px}
+.money-hero .sub{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mchip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);padding:6px 12px;border-radius:999px;font-size:14px;display:inline-flex;gap:6px;align-items:center}
+.delta{font:600 14px Prompt,sans-serif;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.16)}
+.delta.up{color:#b6f5cf}.delta.down{color:#ffc4cf}
+.bigbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+.bigbtn{border-radius:22px;padding:18px;text-align:left;background:var(--paper);box-shadow:var(--shadow);display:flex;gap:14px;align-items:center;transition:transform .15s}
+.bigbtn:active{transform:scale(.98)}
+.bigbtn .ic{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;flex:none}
+.bigbtn .ic svg{width:26px;height:26px}
+.bigbtn b{display:block;font:600 17px Prompt,sans-serif}
+.bigbtn span{font-size:13px;color:var(--ink2)}
+.ic.rose{background:var(--rose3);color:var(--rose)}.ic.gold{background:var(--gold2);color:var(--gold)}.ic.green{background:var(--ok2);color:var(--ok)}
+.h3{font:600 18px Prompt,sans-serif;margin:24px 0 10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.h3 small{font:400 14px "IBM Plex Sans Thai",sans-serif;color:var(--ink2)}
+.unpaid{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x mandatory}
+.up-card{flex:0 0 220px;scroll-snap-align:start;background:var(--paper);border-radius:18px;padding:14px;box-shadow:var(--shadow);text-align:left}
+.up-card .t{font:600 20px Prompt,sans-serif}
+.up-card .n{font:500 15px Prompt,sans-serif;margin-top:2px}
+.up-card .s{font-size:13px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.up-card .qb{margin-top:10px;width:100%;justify-content:center}
+.pay{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--paper);border-radius:18px;padding:12px 14px;box-shadow:var(--shadow);margin-bottom:8px;animation:rowIn .4s both}
+@keyframes rowIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+.pay .mi{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:20px}
+.mi.cash{background:var(--ok2)}.mi.tr{background:#e3ecfb}.mi.card{background:var(--gold2)}
+.pay .amt{font:600 18px Prompt,sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+.pay .amt small{display:block;font:400 12px "IBM Plex Sans Thai",sans-serif;color:var(--ink2)}
+.pay.void{opacity:.45}.pay.void .amt{text-decoration:line-through}
+.pay .nm{font:500 15px Prompt,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slipbtn{font-size:13px;color:var(--rose);font-weight:600;padding:0;margin-top:2px}
+
+/* form bits */
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--mute2);padding:5px;border-radius:16px;margin-bottom:14px}
+.seg button{height:46px;border-radius:12px;font-weight:500;color:var(--ink2);display:flex;align-items:center;justify-content:center;gap:6px}
+.seg button[aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:var(--shadow)}
+.amtin{font:600 34px Prompt,sans-serif!important;text-align:center;height:68px!important;letter-spacing:-.01em}
+.quickamt{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 14px}
+.quickamt button{height:34px;padding:0 12px;border-radius:999px;background:var(--rose3);color:var(--rose);font:500 14px Prompt,sans-serif}
+.drop{display:block;position:relative;border:2px dashed var(--rose2);border-radius:20px;background:var(--rose3);padding:18px;text-align:center;margin-bottom:14px;cursor:pointer;overflow:hidden}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop svg{width:34px;height:34px;color:var(--rose)}
+.drop b{display:block;font:600 16px Prompt,sans-serif;margin-top:4px}
+.drop span{font-size:13px;color:var(--ink2)}
+.slipview{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:start;margin-bottom:14px}
+.slipview img{width:96px;border-radius:12px;box-shadow:var(--shadow)}
+.scan{position:relative;border-radius:12px;overflow:hidden}
+.scan::after{content:"";position:absolute;left:0;right:0;height:30%;background:linear-gradient(180deg,transparent,rgba(217,87,127,.55),transparent);animation:scan 1.3s ease-in-out infinite}
+@keyframes scan{0%{top:-30%}100%{top:100%}}
+.readbox{font-size:14px;border-radius:14px;padding:10px 12px;background:var(--bg)}
+.readbox.ok{background:var(--ok2);color:#1f5e3d}.readbox.warn{background:var(--warn2);color:#7a4b06}
+.shimmer{background:linear-gradient(90deg,var(--mute2) 0%,#fff 50%,var(--mute2) 100%);background-size:200% 100%;animation:shim 1.2s infinite;border-radius:8px;height:12px;margin:6px 0}
+@keyframes shim{to{background-position:-200% 0}}
+.success{text-align:center;padding:30px 10px}
+.success .ring{width:96px;height:96px;margin:0 auto 14px}
+.success .ring circle{fill:none;stroke:var(--ok);stroke-width:5;stroke-dasharray:283;stroke-dashoffset:283;animation:draw .6s .1s forwards}
+.success .ring path{fill:none;stroke:var(--ok);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:draw .35s .6s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.success b{font:600 30px Prompt,sans-serif;display:block}
+.slipimg{width:100%;border-radius:16px;box-shadow:var(--shadow)}
+
+/* ---------- finance ---------- */
+.pseg{position:relative;display:inline-grid;grid-template-columns:repeat(4,1fr);background:var(--mute2);padding:5px;border-radius:18px;margin-bottom:16px}
+.pseg button{position:relative;z-index:1;height:42px;min-width:74px;padding:0 14px;border-radius:14px;font-weight:500;color:var(--ink2);transition:color .2s}
+.pseg button[aria-pressed=true]{color:var(--ink)}
+.pseg .ink{position:absolute;top:5px;bottom:5px;border-radius:14px;background:var(--paper);box-shadow:var(--shadow);transition:left .35s cubic-bezier(.3,1.3,.5,1),width .35s cubic-bezier(.3,1.3,.5,1)}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px}
+.panel{background:var(--paper);border-radius:24px;padding:18px 18px 16px;box-shadow:var(--shadow)}
+.panel h4{margin:0 0 2px;font:600 16px Prompt,sans-serif}
+.panel .hint{font-size:13px;color:var(--ink2);margin:0 0 10px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px;position:relative}
+.kpi{background:rgba(255,255,255,.12);border-radius:16px;padding:10px 12px}
+.kpi b{display:block;font:600 20px Prompt,sans-serif;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;opacity:.85}
+.chart{width:100%;height:260px;display:block;overflow:visible}
+.chart text.tick{font-size:11px}
+.chart .bar{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform .7s cubic-bezier(.2,.9,.25,1.15),fill .2s;cursor:pointer}
+.chart.go .bar{transform:scaleY(1)}
+.chart .bar:hover{filter:brightness(1.08)}
+.chart .area{opacity:0;transition:opacity .8s .3s}
+.chart.go .area{opacity:1}
+.chart .line{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1) .15s}
+.chart.go .line{stroke-dashoffset:0}
+.chart text{font:12px "IBM Plex Sans Thai",sans-serif;fill:var(--ink2)}
+.chart .vl{font:600 11px Prompt,sans-serif;fill:var(--ink);opacity:0;transition:opacity .4s .7s}
+.chart.go .vl{opacity:1}
+.tip{position:fixed;z-index:70;pointer-events:none;background:var(--ink);color:#fff;border-radius:12px;padding:8px 12px;font-size:13px;box-shadow:var(--shadow);opacity:0;transform:translateY(6px);transition:opacity .15s,transform .15s}
+.tip.show{opacity:1;transform:none}
+.tip b{font:600 16px Prompt,sans-serif;display:block}
+.donut{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.donut svg{width:150px;height:150px;flex:none}
+.donut circle.seg2{fill:none;stroke-width:22;transition:stroke-dasharray 1s cubic-bezier(.3,.9,.3,1)}
+.legend{flex:1;min-width:140px;display:grid;gap:8px}
+.legend div{display:flex;align-items:center;gap:8px;font-size:14px}
+.legend i{width:12px;height:12px;border-radius:4px;flex:none}
+.legend b{margin-left:auto;font:600 14px Prompt,sans-serif;font-variant-numeric:tabular-nums}
+.rank{display:grid;gap:10px}
+.rank .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:14px}
+.rank .r b{font:600 14px Prompt,sans-serif;font-variant-numeric:tabular-nums}
+.rank .track{grid-column:1/-1;height:8px;border-radius:8px;background:var(--mute2);overflow:hidden}
+.rank .fill{height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--rose),#f08fae);transition:width 1s cubic-bezier(.3,.9,.3,1)}
+.fin-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+@media(max-width:900px){.fgrid{grid-template-columns:1fr}}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.kpi b{font-size:16px}.bigbtns{grid-template-columns:1fr}.pseg button{min-width:0;padding:0 10px}}
+
+.svcpick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.svc-chip{cursor:pointer;user-select:none;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:6px 12px;border-radius:14px;background:#fff;border:1.5px solid var(--line);font:500 14px Prompt,sans-serif;color:var(--ink);transition:background .15s,border-color .15s,transform .1s}
+.svc-chip small{font:400 12px "IBM Plex Sans Thai",sans-serif;color:var(--ink2)}
+.svc-chip[aria-pressed=true]{background:var(--rose3);border-color:var(--rose);color:var(--rose)}
+.svc-chip[aria-pressed=true]::before{content:"✓";font-weight:700}
+.svc-chip:active{transform:scale(.97)}
+.qty{display:inline-flex;align-items:center;gap:4px;margin-left:4px}
+.qty button{width:26px;height:26px;border-radius:8px;background:#fff;border:1px solid var(--rose2);color:var(--rose);font-weight:700;line-height:1}
+.qty b{min-width:18px;text-align:center}
+.svcsum{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--bg);border-radius:14px;padding:10px 12px;margin-bottom:14px;font-size:14px}
+.svcsum b{font:600 16px Prompt,sans-serif}
+.svcsum .warnamt{color:var(--warn)}
+
+/* ================= Sugar theme: cute & professional ================= */
+:root{
+  --bg:#fff7f9; --paper:#ffffff; --ink:#43223a; --ink2:#8b6a7e; --line:#f7dce6;
+  --rose:#ec6d9c; --rose2:#ffd0e0; --rose3:#fff0f5; --lav:#b9a3f5; --lav2:#efe9ff; --mint:#7fd6b8; --mint2:#e4f8f0; --peach:#ffc49b;
+  --gold:#c08a52; --gold2:#fff1e2; --ok:#2e9a71; --ok2:#e3f7ee; --warn:#d9861d; --warn2:#fff2dc; --bad:#d14a6b; --bad2:#ffe5ec; --mute2:#f6eef2;
+  --r:24px; --shadow:0 1px 2px rgba(150,60,100,.06),0 10px 28px -14px rgba(196,74,126,.28);
+}
+html,body{background:var(--bg)}
+body{background-image:
+  radial-gradient(circle at 1px 1px, rgba(236,109,156,.13) 1.2px, transparent 1.6px),
+  radial-gradient(900px 420px at 0% -5%, #ffe1ec 0%, transparent 60%),
+  radial-gradient(800px 420px at 105% 10%, #efe6ff 0%, transparent 60%);
+  background-size:22px 22px, auto, auto; background-attachment:fixed}
+h1,h2,h3,.disp,.tab,.chip,.num,.cname,.time,.who b,.brand,.h3,.panel h4,.money-hero .big,.stat .num,.snav button,.btn,.qb,.fab,.pseg button,.seg button{font-family:Mitr,Prompt,"IBM Plex Sans Thai",sans-serif}
+.heart{color:var(--rose);font-weight:400;display:inline-block;animation:beat 2.4s ease-in-out infinite}
+.heart.sm{font-size:.8em}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.25)}24%{transform:scale(1)}}
+
+/* login */
+#login{background:radial-gradient(700px 380px at 50% 0%,#ffdbe8 0%,transparent 70%),radial-gradient(600px 400px at 90% 100%,#ece4ff 0%,transparent 70%),var(--bg)}
+.lcard{background:rgba(255,255,255,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #fff;border-radius:36px;padding:26px 22px 24px;box-shadow:0 30px 60px -30px rgba(196,74,126,.45)}
+.hero-art{position:relative;width:120px;height:140px;margin:0 auto 8px;animation:bob 3.2s ease-in-out infinite}
+.hero-art svg{width:100%;height:100%;filter:drop-shadow(0 14px 18px rgba(226,85,138,.35))}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-3deg)}}
+.spk{position:absolute;width:16px;height:16px;color:#ffb3cd;animation:twinkle 2.2s ease-in-out infinite}
+.spk svg{width:100%;height:100%;filter:none}
+.spk.s1{left:-18px;top:18px}.spk.s2{right:-14px;top:4px;width:12px;height:12px;color:var(--lav);animation-delay:-.7s}
+.spk.s3{right:-22px;top:70px;width:20px;height:20px;animation-delay:-1.3s}.spk.s4{left:-8px;top:96px;width:10px;height:10px;color:var(--lav);animation-delay:-1.8s}
+@keyframes twinkle{0%,100%{transform:scale(.5) rotate(0);opacity:.35}50%{transform:scale(1) rotate(45deg);opacity:1}}
+.lcard h1{font-size:30px;font-weight:600}
+.dots i{border-color:var(--rose);width:16px;height:16px}
+.dots i.on{background:linear-gradient(135deg,#ff9dc0,#e2558a);border-color:transparent;transform:scale(1.15)}
+.pad button{border-radius:24px 24px 20px 20px;background:linear-gradient(180deg,#fff, #fff6f9);border:1px solid #fbe3ec;box-shadow:0 6px 16px -10px rgba(196,74,126,.5)}
+.pad button:active{background:linear-gradient(180deg,#ffe6ef,#ffd6e5)}
+.pad .ghost{border:0}
+
+/* header */
+.top{background:rgba(255,247,249,.82);border-bottom:1px solid rgba(247,220,230,.8)}
+.brand .mark{width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,#ff9dc0,#e2558a 60%,#b98cf0);box-shadow:0 8px 18px -8px rgba(226,85,138,.7)}
+.iconbtn{border-radius:14px;border:1px solid var(--line);box-shadow:none}
+.iconbtn:hover{background:var(--rose3);color:var(--rose)}
+
+/* page title */
+.hello h2{font-weight:600;background:linear-gradient(90deg,#43223a,#a0466f);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* stats — candy cards */
+.stat{border-radius:26px;border:1px solid #fff;overflow:hidden}
+.stat::before{content:"";position:absolute;right:-18px;bottom:-22px;width:86px;height:86px;border-radius:50%;opacity:.55}
+.stat:nth-child(1){background:linear-gradient(135deg,#ff8db5,#e2558a 70%,#c46ee0)}
+.stat:nth-child(1)::before{background:rgba(255,255,255,.22)}
+.stat:nth-child(2){background:linear-gradient(135deg,#fff7e6,#ffe7c4)}.stat:nth-child(2)::before{background:#ffd49a}
+.stat:nth-child(3){background:linear-gradient(135deg,#f4efff,#e4d9ff)}.stat:nth-child(3)::before{background:#cbb8ff}
+.stat:nth-child(4){background:linear-gradient(135deg,#ecfbf5,#cff1e3)}.stat:nth-child(4)::before{background:#9fe3c8}
+.stat .lbl::before{margin-right:4px}
+.stat:nth-child(1) .lbl::before{content:"📅"}.stat:nth-child(2) .lbl::before{content:"⏳"}.stat:nth-child(3) .lbl::before{content:"🌙"}.stat:nth-child(4) .lbl::before{content:"✨"}
+.stat.alert .num{color:#b86a09}
+.stat.rose{background:linear-gradient(135deg,#ff8db5,#e2558a 70%,#c46ee0)}
+
+/* tabs & chips */
+.tabs{background:#fff;border:1px solid var(--line);border-radius:20px}
+.tab{border-radius:15px}
+.tab[aria-selected=true]{background:linear-gradient(135deg,#ff9dc0,#ec6d9c);color:#fff;box-shadow:0 8px 16px -8px rgba(236,109,156,.8)}
+.tab .badge{background:#fff;color:var(--rose)}
+.tab[aria-selected=false] .badge{background:var(--rose);color:#fff}
+.chip{border-radius:999px}
+.chip[aria-pressed=true]{background:linear-gradient(135deg,#ff9dc0,#ec6d9c);border-color:transparent}
+.search{border-radius:18px;border-color:var(--line)}
+
+/* booking cards — nail-tip accent */
+.day{color:#b06a8c}
+.day::before{content:"✿";color:var(--rose)}
+.card{border-left:0;border-radius:26px;position:relative;padding-left:26px;border:1px solid #fff}
+.card::before{content:"";position:absolute;left:10px;top:16px;bottom:16px;width:8px;border-radius:8px 8px 6px 6px;background:var(--line)}
+.card.s-wait::before{background:linear-gradient(180deg,#ffd38a,#f2a03c)}
+.card.s-ok::before{background:linear-gradient(180deg,#ff9dc0,#e2558a)}
+.card.s-done::before{background:linear-gradient(180deg,#a8ead1,#4fbf98)}
+.card.s-cancel::before{background:#e8d3da}
+.card.now{outline:0;box-shadow:0 0 0 2px var(--rose),0 18px 36px -18px rgba(236,109,156,.7)}
+.card.now::after{content:"ถึงคิวถัดไป ✨";position:absolute;top:-10px;right:16px;font:500 12px Mitr,sans-serif;background:var(--rose);color:#fff;padding:3px 10px;border-radius:999px}
+.time{color:#8a3a62}
+.pill{border-radius:999px;padding:3px 11px}
+.p-ok{background:#ffe6ef;color:#c9467a}.p-done{background:var(--mint2);color:var(--ok)}
+.p-src{background:var(--lav2);color:#7a62c9}
+.qb{border-radius:14px}
+.qb.ok{background:linear-gradient(135deg,#ff9dc0,#ec6d9c);color:#fff}
+.qb.done{background:linear-gradient(135deg,#7fd6b8,#3fae88);color:#fff}
+.qb.tel{background:var(--lav2);color:#7a62c9}
+
+/* empty states — sleepy polish bottle */
+.empty{border:2px dashed var(--rose2);border-radius:28px;background:rgba(255,255,255,.7);position:relative}
+.empty:not([style]){padding-top:110px}
+.empty:not([style])::before{content:"";position:absolute;left:50%;top:18px;width:70px;height:84px;transform:translateX(-50%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 150'%3E%3Crect x='44' y='6' width='32' height='46' rx='9' fill='%237a3d5e'/%3E%3Crect x='38' y='48' width='44' height='14' rx='5' fill='%23f6d9e4'/%3E%3Cpath d='M22 76c0-10 8-16 18-16h40c10 0 18 6 18 16v44c0 14-10 24-24 24H46c-14 0-24-10-24-24z' fill='%23ffb3cd'/%3E%3Cpath d='M42 104q6 5 12 0M66 104q6 5 12 0' stroke='%2343223a' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cellipse cx='40' cy='114' rx='6' ry='3.6' fill='%23ff6f9e' opacity='.5'/%3E%3Cellipse cx='80' cy='114' rx='6' ry='3.6' fill='%23ff6f9e' opacity='.5'/%3E%3Cpath d='M55 116q5 3 10 0' stroke='%2343223a' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Ctext x='88' y='40' font-size='18' fill='%23b9a3f5' font-family='sans-serif'%3Ez%3C/text%3E%3Ctext x='100' y='24' font-size='13' fill='%23b9a3f5' font-family='sans-serif'%3Ez%3C/text%3E%3C/svg%3E") center/contain no-repeat;animation:bob 3.4s ease-in-out infinite}
+.empty b{font-family:Mitr,Prompt,sans-serif}
+
+/* money hero — polish drip + sparkles */
+.money-hero{border-radius:32px;background:linear-gradient(135deg,#ff8db5 0%,#e2558a 45%,#9b6be0 110%);box-shadow:0 26px 50px -24px rgba(226,85,138,.75)}
+.money-hero .drip{position:absolute;left:0;right:0;top:0;width:100%;height:34px}
+.money-hero .b1{background:radial-gradient(circle,#fff0f6,transparent 70%)}
+.money-hero .b2{background:radial-gradient(circle,#ffe2a8,transparent 70%)}
+.hspk{position:absolute;color:#fff;opacity:.8;animation:twinkle 2.6s ease-in-out infinite}
+.hspk svg{width:100%;height:100%}
+.hspk.h1{right:28px;top:30px;width:22px;height:22px}.hspk.h2{right:78px;top:64px;width:12px;height:12px;animation-delay:-.9s}.hspk.h3{right:40px;bottom:28px;width:16px;height:16px;animation-delay:-1.6s}
+.kpi{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.22);border-radius:18px}
+.mchip{background:rgba(255,255,255,.2)}
+
+/* payments */
+.bigbtn{border-radius:26px;border:1px solid #fff}
+.bigbtn:hover{box-shadow:0 18px 30px -18px rgba(236,109,156,.6)}
+.ic.rose{background:linear-gradient(135deg,#ffe3ee,#ffd0e0)}.ic.green{background:linear-gradient(135deg,#e4f8f0,#c9f0e1)}
+.up-card{border-radius:22px;border:1px solid #fff}
+.pay{border-radius:22px;border:1px solid #fff}
+.mi{border-radius:16px}
+.mi.cash{background:var(--mint2)}.mi.tr{background:var(--lav2)}.mi.card{background:#fff1e2}
+.drop{border-radius:24px;background:linear-gradient(135deg,#fff0f5,#f5efff);border-color:#f6c3d6}
+.seg{border-radius:20px;background:#fff;border:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:linear-gradient(135deg,#ff9dc0,#ec6d9c);color:#fff}
+.svc-chip{border-radius:16px}
+.svc-chip[aria-pressed=true]{background:linear-gradient(135deg,#fff0f5,#ffe3ee)}
+.quickamt button{background:#fff;border:1px solid var(--rose2)}
+.field input,.field select,.field textarea{border-radius:16px;border-color:var(--line)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(236,109,156,.15);outline:none}
+.btn.primary{background:linear-gradient(135deg,#ff8db5,#e2558a 70%,#b46fe0);box-shadow:0 14px 26px -12px rgba(226,85,138,.8)}
+.btn{border-radius:16px}
+
+/* finance */
+.pseg{background:#fff;border:1px solid var(--line);border-radius:20px}
+.pseg .ink{background:linear-gradient(135deg,#ff9dc0,#ec6d9c);box-shadow:0 8px 16px -8px rgba(236,109,156,.8)}
+.pseg button[aria-pressed=true]{color:#fff}
+.panel{border-radius:28px;border:1px solid #fff}
+.panel h4::before{content:"✿ ";color:var(--rose)}
+.rank .fill{background:linear-gradient(90deg,#ff9dc0,#b9a3f5)}
+.rank .track{background:#f8eef3}
+
+/* nav — floating candy bar */
+.snav{background:rgba(255,255,255,.9);border:1px solid #fbe0ea;box-shadow:0 18px 40px -16px rgba(196,74,126,.55)}
+.snav button{color:var(--ink2)}
+.snav button[aria-current=page]{color:#fff}
+.snav .ink{background:linear-gradient(135deg,#ff9dc0,#ec6d9c 60%,#b98cf0);box-shadow:0 8px 16px -8px rgba(236,109,156,.9)}
+.fab{background:linear-gradient(135deg,#ff8db5,#e2558a 70%,#b46fe0);border-radius:22px}
+.fab::after{content:"💅";margin-left:2px}
+
+/* sheet */
+.sheet{background:linear-gradient(180deg,#fff 0%,#fffafc 100%)}
+.sh-h{position:relative}
+.sh-h::after{content:"";position:absolute;left:20px;right:20px;bottom:-1px;height:3px;border-radius:3px;background:linear-gradient(90deg,#ff9dc0,#b9a3f5,#7fd6b8);opacity:.6}
+.sheet::before{content:"";display:block;width:44px;height:5px;border-radius:5px;background:#f2cfdc;margin:10px auto 0}
+@media(min-width:900px){.sheet::before{display:none}}
+.toast{background:linear-gradient(135deg,#43223a,#7a3d5e);border-radius:18px}
+.bubbles{background:linear-gradient(180deg,#fff6f9,#f7f2ff)}
+.bb.u{background:#d8f5cf}
+.success b{font-family:Mitr,Prompt,sans-serif;color:var(--rose)}
+.success .ring circle,.success .ring path{stroke:var(--rose)}
+@media (prefers-reduced-motion:reduce){.hero-art,.spk,.hspk,.heart,.empty::before{animation:none!important}}
+
+/* team & roles */
+.rolegrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:8px}
+.rolecard{background:#fff;border:1.5px solid #fff;border-radius:22px;padding:14px;box-shadow:var(--shadow);text-align:left;position:relative;transition:transform .15s,border-color .15s}
+.rolecard .ri{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:22px;margin-bottom:8px}
+.rolecard b{display:block;font:600 16px Mitr,Prompt,sans-serif}
+.rolecard ul{margin:6px 0 0;padding:0;list-style:none;font-size:12.5px;color:var(--ink2);line-height:1.5}
+.rolecard li::before{content:"✓ ";color:var(--ok);font-weight:700}
+.rolecard li.no::before{content:"✕ ";color:#c9a3b4}
+.rolecard li.no{opacity:.7}
+.r-owner .ri{background:linear-gradient(135deg,#ffe3ee,#ffc9dc)}.r-accountant .ri{background:linear-gradient(135deg,#efe9ff,#ddd0ff)}
+.r-manager .ri{background:linear-gradient(135deg,#fff1dc,#ffdcb0)}.r-staff .ri{background:linear-gradient(135deg,#e4f8f0,#c4efdd)}
+button.rolecard{cursor:pointer;width:100%}
+button.rolecard[aria-pressed=true]{border-color:var(--rose);transform:translateY(-2px);box-shadow:0 0 0 3px rgba(236,109,156,.18),var(--shadow)}
+button.rolecard[aria-pressed=true]::after{content:"✓";position:absolute;top:10px;right:12px;width:24px;height:24px;border-radius:50%;background:var(--rose);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.picker{grid-template-columns:repeat(2,minmax(0,1fr))}
+.member{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border:1px solid #fff;border-radius:22px;padding:12px 14px;box-shadow:var(--shadow);margin-bottom:8px;animation:rowIn .4s both}
+.member.off{opacity:.55}
+.member .av{width:48px;height:48px;font-size:19px}
+.member .nm{font:600 16px Mitr,Prompt,sans-serif;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rpill{font:500 12px Mitr,Prompt,sans-serif;padding:3px 10px;border-radius:999px}
+.rp-owner{background:#ffe3ee;color:#c9467a}.rp-accountant{background:#efe9ff;color:#7a62c9}.rp-manager{background:#fff1dc;color:#b06d16}.rp-staff{background:#e4f8f0;color:#2e9a71}
+.member select{min-height:38px;border-radius:12px;border:1px solid var(--line);background:#fff;padding:0 8px;font:inherit;font-size:14px}
+.member .acts{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.pinrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:900px){.rolegrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.member{grid-template-columns:44px minmax(0,1fr)}.member .acts{grid-column:1/-1;justify-content:flex-start}.snav button{padding:0 8px;font-size:13px;gap:4px}.snav button svg{width:18px;height:18px}}
+
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<section id="login" aria-label="เข้าสู่ระบบพนักงาน">
+  <div class="lcard">
+    <div class="hero-art"><span class="spk s1"><svg viewBox="0 0 24 24"><path d="M12 0c1 6.5 5.5 11 12 12-6.5 1-11 5.5-12 12-1-6.5-5.5-11-12-12C6.5 11 11 6.5 12 0z" fill="currentColor"/></svg></span><span class="spk s2"><svg viewBox="0 0 24 24"><path d="M12 0c1 6.5 5.5 11 12 12-6.5 1-11 5.5-12 12-1-6.5-5.5-11-12-12C6.5 11 11 6.5 12 0z" fill="currentColor"/></svg></span><span class="spk s3"><svg viewBox="0 0 24 24"><path d="M12 0c1 6.5 5.5 11 12 12-6.5 1-11 5.5-12 12-1-6.5-5.5-11-12-12C6.5 11 11 6.5 12 0z" fill="currentColor"/></svg></span><span class="spk s4"><svg viewBox="0 0 24 24"><path d="M12 0c1 6.5 5.5 11 12 12-6.5 1-11 5.5-12 12-1-6.5-5.5-11-12-12C6.5 11 11 6.5 12 0z" fill="currentColor"/></svg></span><svg viewBox="0 0 120 150" aria-hidden="true"><defs><linearGradient id="bt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9dc0"/><stop offset="1" stop-color="#e2558a"/></linearGradient><linearGradient id="cp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a2a45"/><stop offset=".5" stop-color="#8a4a6c"/><stop offset="1" stop-color="#4a2038"/></linearGradient></defs><rect x="44" y="6" width="32" height="46" rx="9" fill="url(#cp)"/><rect x="50" y="10" width="5" height="36" rx="2.5" fill="#fff" opacity=".25"/><rect x="38" y="48" width="44" height="14" rx="5" fill="#f6d9e4"/><path d="M22 76c0-10 8-16 18-16h40c10 0 18 6 18 16v44c0 14-10 24-24 24H46c-14 0-24-10-24-24z" fill="url(#bt)"/><path d="M32 82c0-6 4-10 10-10h4v60c-8-2-14-8-14-16z" fill="#fff" opacity=".28"/><circle cx="48" cy="104" r="4.2" fill="#3a1d2b"/><circle cx="72" cy="104" r="4.2" fill="#3a1d2b"/><circle cx="49.4" cy="102.6" r="1.4" fill="#fff"/><circle cx="73.4" cy="102.6" r="1.4" fill="#fff"/><ellipse cx="40" cy="114" rx="6" ry="3.6" fill="#ff6f9e" opacity=".55"/><ellipse cx="80" cy="114" rx="6" ry="3.6" fill="#ff6f9e" opacity=".55"/><path d="M53 114q7 7 14 0" stroke="#3a1d2b" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+    <h1>Sugar Nail <span class="heart">♡</span></h1>
+    <p>หลังร้านสำหรับทีมงานคนเก่ง ✨ ใส่ PIN เพื่อเริ่มงาน</p>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div class="lerr" id="lerr" role="alert"></div>
+    <div class="pad" id="pad"></div>
+    <label class="remember"><input type="checkbox" id="remember" checked> จดจำเครื่องนี้</label>
+  </div>
+</section>
+
+<!-- APP -->
+<div id="app" class="hidden">
+  <header class="top">
+    <div class="topin">
+      <div class="brand"><div class="mark"><svg width="22" height="22" viewBox="0 0 40 48" aria-hidden="true"><rect x="14" y="1" width="12" height="16" rx="4" fill="#fff"/><rect x="11" y="16" width="18" height="5" rx="2" fill="#ffe3ee"/><path d="M5 30c0-5 4-8 9-8h12c5 0 9 3 9 8v9c0 5-4 8-9 8H14c-5 0-9-3-9-8z" fill="#fff"/><circle cx="16" cy="34" r="1.6" fill="#e2558a"/><circle cx="24" cy="34" r="1.6" fill="#e2558a"/><path d="M17.5 38.5q2.5 2 5 0" stroke="#e2558a" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></div><div>Sugar Nail <span class="heart sm">♡</span><small>หลังร้าน · ทาเล็บ & เพ้นท์เล็บ</small></div></div>
+      <div class="live" id="live"><i></i><span id="liveTxt">กำลังโหลด</span></div>
+      <div class="who"><b id="staffName">-</b><span id="staffRole">กำลังใช้งาน</span></div>
+      <button class="iconbtn" id="btnRefresh" aria-label="รีเฟรช"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
+      <button class="iconbtn" id="btnLogout" aria-label="ออกจากระบบ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg></button>
+    </div>
+  </header>
+  <nav class="snav" id="snav" aria-label="เมนูหลัก">
+    <span class="ink" id="snavInk"></span>
+    <button data-sec="queue" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>คิว</button>
+    <button data-sec="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="13" rx="3"/><path d="M2.5 10.5h19M7 15h3"/></svg>รับเงิน</button>
+    <button data-sec="fin" id="navFin" class="hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>บัญชี</button>
+    <button data-sec="team" id="navTeam" class="hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.6"/><path d="M16.5 14.6c2.6.2 4.4 1.9 5 4.4"/></svg>ทีมงาน</button>
+  </nav>
+
+  <main>
+  <section id="secQueue" class="sec">
+    <div id="err"></div>
+    <div class="hello">
+      <div><h2 id="hDate">วันนี้</h2><p id="hSub">คิวลูกค้าจาก LINE และหน้าร้าน</p></div>
+      <div class="actions">
+        <button class="btn" id="btnXls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>ดาวน์โหลด Excel</span></button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat rose"><div class="num" id="sToday">–</div><div class="lbl">คิววันนี้</div></div>
+      <div class="stat alert" id="stWait"><div class="num" id="sWait">–</div><div class="lbl">รอยืนยัน</div></div>
+      <div class="stat"><div class="num" id="sTom">–</div><div class="lbl">คิวพรุ่งนี้</div></div>
+      <div class="stat"><div class="num" id="sDone">–</div><div class="lbl">ทำเสร็จวันนี้</div></div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-t="today" aria-selected="true">วันนี้</button>
+      <button class="tab" role="tab" data-t="wait" aria-selected="false">รอยืนยัน <span class="badge hidden" id="bWait">0</span></button>
+      <button class="tab" role="tab" data-t="all" aria-selected="false">คิวทั้งหมด</button>
+      <button class="tab" role="tab" data-t="chat" aria-selected="false">แชทลูกค้า</button>
+    </div>
+
+    <div class="toolbar" id="toolbar">
+      <input class="search" id="q" type="search" placeholder="ค้นหาชื่อ เบอร์โทร หรือบริการ" aria-label="ค้นหา">
+      <div id="rangeChips" class="hidden" style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="chip" data-r="upcoming" aria-pressed="true">ที่จะมาถึง</button>
+        <button class="chip" data-r="past" aria-pressed="false">ย้อนหลัง</button>
+        <button class="chip" data-r="every" aria-pressed="false">ทั้งหมด</button>
+      </div>
+    </div>
+    <div id="view"></div>
+  </section>
+
+  <section id="secPay" class="sec hidden">
+    <div class="money-hero">
+      <svg class="drip" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h400v10c-14 0-16 22-30 22s-14-14-28-14-12 26-30 26-14-18-30-18-14 10-28 10-16-16-32-16-14 22-32 22-14-14-30-14-16 12-30 12-14-20-30-20-14 14-28 14-14-10-28-10-16 18-30 18S14 10 0 10z" fill="rgba(255,255,255,.18)"/></svg><span class="blob b1"></span><span class="blob b2"></span><span class="hspk h1"><svg viewBox="0 0 24 24"><path d="M12 0c1 6.5 5.5 11 12 12-6.5 1-11 5.5-12 12-1-6.5-5.5-11-12-12C6.5 11 11 6.5 12 0z" fill="currentColor"/></svg></span><span class="hspk h2"><svg viewBox="0 0 24 24"><path d="M12 0c1 6.5 5.5 11 12 12-6.5 1-11 5.5-12 12-1-6.5-5.5-11-12-12C6.5 11 11 6.5 12 0z" fill="currentColor"/></svg></span><span class="hspk h3"><svg viewBox="0 0 24 24"><path d="M12 0c1 6.5 5.5 11 12 12-6.5 1-11 5.5-12 12-1-6.5-5.5-11-12-12C6.5 11 11 6.5 12 0z" fill="currentColor"/></svg></span>
+      <div class="lbl" id="payHeroLbl">รับเงินวันนี้</div>
+      <div class="big"><span id="payTotal">0</span><small>บาท</small></div>
+      <div class="sub" id="paySplit"></div>
+    </div>
+    <div class="bigbtns">
+      <button class="bigbtn" id="btnScan"><div class="ic rose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></div><div><b>บันทึกสลิปโอน</b><span>ถ่ายหรือเลือกรูปสลิป ระบบอ่านยอดให้</span></div></button>
+      <button class="bigbtn" id="btnCash"><div class="ic green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/></svg></div><div><b>รับเงินสด / บัตร</b><span>บันทึกยอดที่รับหน้าร้าน</span></div></button>
+    </div>
+    <div id="unpaidWrap"></div>
+    <div class="h3">รายการรับเงิน <span style="display:flex;gap:6px"><button class="chip" data-pd="0" aria-pressed="true">วันนี้</button><button class="chip" data-pd="1" aria-pressed="false">เมื่อวาน</button></span></div>
+    <div id="payList"></div>
+  </section>
+
+  <section id="secFin" class="sec hidden">
+    <div class="pseg" id="pseg" role="group" aria-label="ช่วงเวลา">
+      <span class="ink"></span>
+      <button data-p="day" aria-pressed="true">วัน</button>
+      <button data-p="week" aria-pressed="false">สัปดาห์</button>
+      <button data-p="month" aria-pressed="false">เดือน</button>
+      <button data-p="year" aria-pressed="false">ปี</button>
+    </div>
+    <div class="money-hero">
+      <svg class="drip" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h400v10c-14 0-16 22-30 22s-14-14-28-14-12 26-30 26-14-18-30-18-14 10-28 10-16-16-32-16-14 22-32 22-14-14-30-14-16 12-30 12-14-20-30-20-14 14-28 14-14-10-28-10-16 18-30 18S14 10 0 10z" fill="rgba(255,255,255,.18)"/></svg><span class="blob b1"></span><span class="blob b2"></span><span class="hspk h1"><svg viewBox="0 0 24 24"><path d="M12 0c1 6.5 5.5 11 12 12-6.5 1-11 5.5-12 12-1-6.5-5.5-11-12-12C6.5 11 11 6.5 12 0z" fill="currentColor"/></svg></span><span class="hspk h2"><svg viewBox="0 0 24 24"><path d="M12 0c1 6.5 5.5 11 12 12-6.5 1-11 5.5-12 12-1-6.5-5.5-11-12-12C6.5 11 11 6.5 12 0z" fill="currentColor"/></svg></span><span class="hspk h3"><svg viewBox="0 0 24 24"><path d="M12 0c1 6.5 5.5 11 12 12-6.5 1-11 5.5-12 12-1-6.5-5.5-11-12-12C6.5 11 11 6.5 12 0z" fill="currentColor"/></svg></span>
+      <div class="lbl" id="finLbl">รายได้วันนี้</div>
+      <div class="big"><span id="finTotal">0</span><small>บาท</small></div>
+      <div class="sub"><span class="delta" id="finDelta">–</span><span class="mchip" id="finCmp"></span></div>
+      <div class="kpis">
+        <div class="kpi"><b id="kCount">0</b><span>รายการ</span></div>
+        <div class="kpi"><b id="kAvg">0</b><span>เฉลี่ยต่อบิล</span></div>
+        <div class="kpi"><b id="kBest">–</b><span id="kBestL">ดีที่สุด</span></div>
+      </div>
+    </div>
+    <div class="fgrid">
+      <div class="panel">
+        <h4 id="chartTitle">รายได้รายวัน</h4>
+        <p class="hint">แตะแท่งกราฟเพื่อดูช่วงนั้น</p>
+        <svg class="chart" id="chart" viewBox="0 0 640 260" role="img" aria-label="กราฟรายได้"></svg>
+      </div>
+      <div class="panel">
+        <h4>ช่องทางชำระเงิน</h4>
+        <p class="hint" id="donutHint">ช่วงที่เลือก</p>
+        <div class="donut" id="donut"></div>
+        <h4 style="margin-top:18px">บริการทำเงินสูงสุด</h4>
+        <p class="hint">ช่วงที่เลือก</p>
+        <div class="rank" id="rankSvc"></div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:14px">
+      <h4>ยอดตามพนักงานที่รับเงิน</h4>
+      <p class="hint">ช่วงที่เลือก</p>
+      <div class="rank" id="rankStaff"></div>
+      <div class="fin-actions">
+        <button class="btn" id="finList"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>ดูรายการทั้งหมดในช่วงนี้</button>
+        <button class="btn" id="finXls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Excel ช่วงนี้</button>
+      </div>
+    </div>
+  </section>
+  <section id="secTeam" class="sec hidden">
+    <div class="hello" style="margin-bottom:12px"><div><h2>ทีมงาน Sugar Nail</h2><p>สร้างบัญชีและกำหนดตำแหน่งให้ทีมงานแต่ละคน</p></div>
+      <div class="actions"><button class="btn primary" id="btnAddMember"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>เพิ่มทีมงาน</button></div></div>
+    <div class="rolegrid" id="roleGuide"></div>
+    <div class="h3">สมาชิกในทีม <small id="teamCount"></small></div>
+    <div id="teamList"><div class="shimmer" style="height:70px;border-radius:20px"></div></div>
+  </section>
+  </main>
+
+  <button class="fab" id="fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>เพิ่มคิว</button>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+  <div class="sh-h"><h3 id="shTitle"></h3><button class="iconbtn" id="shClose" aria-label="ปิด"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="sh-b" id="shBody"></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+<div class="tip" id="tip"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" defer></script>
+<script>
+(() => {
+const API = "https://nzwasmeyoknguedswbwp.supabase.co/functions/v1/staff-api";
+const KEY = "sugarnail_staff_pin";
+const ST = {wait:"รอยืนยัน", ok:"ยืนยันแล้ว", cancel:"ยกเลิก", done:"เสร็จแล้ว"};
+const stCls = s => s===ST.wait?"wait":s===ST.ok?"ok":s===ST.done?"done":"cancel";
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let pin = "", entry = "", data = null, tab = "today", range = "upcoming", seenIds = null, timer = null;
+
+/* ---------- API ---------- */
+async function api(action, extra = {}){
+  const res = await fetch(API, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({pin, action, ...extra})});
+  let j = {}; try { j = await res.json(); } catch(e){}
+  if (res.status === 401){ logout("PIN หมดสิทธิ์ใช้งาน กรุณาเข้าสู่ระบบใหม่"); throw new Error("auth"); }
+  if (!res.ok){ const er = new Error(j.error || ("HTTP " + res.status)); er.status = res.status; throw er; }
+  return j;
+}
+
+/* ---------- login ---------- */
+function drawDots(shake){
+  const n = Math.max(4, entry.length);
+  $("#dots").innerHTML = Array.from({length:n}, (_, i) => `<i class="${i < entry.length ? "on" : ""}"></i>`).join("");
+  if (shake){ const d = $("#dots"); d.classList.remove("shake"); void d.offsetWidth; d.classList.add("shake"); }
+}
+$("#pad").innerHTML = ["1","2","3","4","5","6","7","8","9","ล้าง","0","ตกลง"].map(k =>
+  `<button type="button" class="${k.length>1?"ghost":""}" data-k="${k}" aria-label="${k}">${k==="ตกลง"?"<b style='color:var(--rose)'>ตกลง</b>":k}</button>`).join("");
+$("#pad").addEventListener("click", e => { const b = e.target.closest("button"); if (b) key(b.dataset.k); });
+document.addEventListener("keydown", e => {
+  if ($("#login").classList.contains("hidden")) { if (e.key === "Escape") closeSheet(); return; }
+  if (/^[0-9]$/.test(e.key)) key(e.key); else if (e.key === "Backspace") key("del"); else if (e.key === "Enter") key("ตกลง");
+});
+function key(k){
+  $("#lerr").textContent = "";
+  if (k === "ล้าง") entry = ""; else if (k === "del") entry = entry.slice(0,-1);
+  else if (k === "ตกลง") return tryLogin();
+  else if (entry.length < 8) entry += k;
+  drawDots();
+}
+async function tryLogin(auto){
+  clearTimeout(key.t);
+  if (entry.length < 4){ if (!auto){ $("#lerr").textContent = "PIN ต้องมีอย่างน้อย 4 หลัก"; drawDots(true); } return; }
+  pin = entry;
+  try {
+    const r = await fetch(API, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({pin, action:"login"})});
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || "เข้าสู่ระบบไม่ได้");
+    try { ($("#remember").checked ? localStorage : sessionStorage).setItem(KEY, pin); } catch(e){}
+    entry = ""; drawDots(); start(j.name, j.role);
+  } catch(e){ entry = ""; drawDots(true); $("#lerr").textContent = e.message === "Failed to fetch" ? "เชื่อมต่ออินเทอร์เน็ตไม่ได้" : e.message; }
+}
+function logout(msg){
+  try { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); } catch(e){}
+  pin = ""; data = null; seenIds = null; clearInterval(timer);
+  $("#app").classList.add("hidden"); $("#login").classList.remove("hidden"); closeSheet();
+  $("#lerr").textContent = msg || ""; drawDots();
+}
+$("#btnLogout").addEventListener("click", () => logout());
+
+/* ---------- app ---------- */
+function start(name, role){
+  $("#staffName").textContent = name || "พนักงาน";
+  setRole(role); showSec("queue");
+  $("#login").classList.add("hidden"); $("#app").classList.remove("hidden");
+  load(); clearInterval(timer); timer = setInterval(load, 30000);
+}
+async function load(){
+  try {
+    const [j] = await Promise.all([api("data"), loadPayments(true)]);
+    if (j.role) setRole(j.role);
+    const pendingNew = seenIds ? j.bookings.filter(b => !seenIds.has(b.id) && b.status === ST.wait) : [];
+    seenIds = new Set(j.bookings.map(b => b.id));
+    data = j; $("#err").innerHTML = "";
+    $("#live").classList.remove("off");
+    $("#liveTxt").textContent = "อัปเดต " + new Date().toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"});
+    render();
+    if (pendingNew.length){ chime(); toast(`🔔 คิวใหม่ ${pendingNew.length} คิว รอยืนยัน`); }
+  } catch(e){
+    if (e.message === "auth") return;
+    $("#live").classList.add("off"); $("#liveTxt").textContent = "ออฟไลน์";
+    $("#err").innerHTML = `<div class="err">โหลดข้อมูลไม่สำเร็จ (${esc(e.message)}) ระบบจะลองใหม่อัตโนมัติ</div>`;
+  }
+}
+$("#btnRefresh").addEventListener("click", load);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && pin) load(); });
+
+const thDay = iso => { const [y,m,d] = iso.split("-").map(Number); return new Date(y,m-1,d).toLocaleDateString("th-TH",{weekday:"long",day:"numeric",month:"long"}); };
+const active = b => b.status !== ST.cancel;
+function nowHM(){ return new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Bangkok"}); }
+
+function render(){
+  if (!data) return;
+  const {bookings, today, tomorrow} = data;
+  $("#hDate").textContent = thDay(today);
+  const tToday = bookings.filter(b => b.booking_date === today && active(b));
+  const waits = bookings.filter(b => b.status === ST.wait && b.booking_date >= today);
+  $("#sToday").textContent = tToday.length;
+  $("#sWait").textContent = waits.length; $("#stWait").classList.toggle("has", waits.length > 0);
+  $("#sTom").textContent = bookings.filter(b => b.booking_date === tomorrow && active(b)).length;
+  $("#sDone").textContent = bookings.filter(b => b.booking_date === today && b.status === ST.done).length;
+  $("#bWait").textContent = waits.length; $("#bWait").classList.toggle("hidden", !waits.length);
+  document.title = (waits.length ? `(${waits.length}) ` : "") + "Sugar Nail · หลังร้าน";
+  $("#hSub").textContent = tToday.length ? `วันนี้มี ${tToday.length} คิว · รอยืนยัน ${waits.length}` : "วันนี้ยังไม่มีคิว";
+  $("#toolbar").classList.toggle("hidden", tab === "today");
+  $("#rangeChips").classList.toggle("hidden", tab !== "all");
+  $("#q").placeholder = tab === "chat" ? "ค้นหาชื่อลูกค้าหรือข้อความ" : "ค้นหาชื่อ เบอร์โทร หรือบริการ";
+  if (tab === "chat") return renderChats();
+  const q = $("#q").value.trim().toLowerCase();
+  let rows;
+  if (tab === "today") rows = bookings.filter(b => b.booking_date === today);
+  else if (tab === "wait") rows = waits;
+  else rows = bookings.filter(b => range === "upcoming" ? b.booking_date >= today : range === "past" ? b.booking_date < today : true);
+  if (q && tab !== "today") rows = rows.filter(b => [b.nickname,b.phone,b.service,b.note,b.display_name].join(" ").toLowerCase().includes(q));
+  if (tab === "all" && range === "past") rows = rows.slice().reverse();
+  if (!rows.length){
+    const msg = tab === "today" ? ["วันนี้ยังว่าง","ถ้ามีลูกค้า walk-in กด “เพิ่มคิว” ได้เลย"] : tab === "wait" ? ["ไม่มีคิวค้างยืนยัน","เรียบร้อยดีมาก ✨"] : ["ไม่พบคิว","ลองเปลี่ยนคำค้นหรือช่วงเวลา"];
+    $("#view").innerHTML = `<div class="empty"><b>${msg[0]}</b>${msg[1]}</div>`; return;
+  }
+  const hm = nowHM(); let html = "", last = "", markedNow = false;
+  for (const b of rows){
+    if (tab !== "today" && b.booking_date !== last){ last = b.booking_date; html += `<div class="day">${esc(thDay(b.booking_date))}${b.booking_date===today?" · วันนี้":b.booking_date===tomorrow?" · พรุ่งนี้":""}</div>`; }
+    let isNow = false;
+    if (tab === "today" && !markedNow && active(b) && b.status !== ST.done && b.booking_time >= hm.slice(0,2)+":00"){ isNow = true; markedNow = true; }
+    html += card(b, isNow);
+  }
+  $("#view").innerHTML = html;
+}
+function card(b, isNow){
+  const c = stCls(b.status), tel = String(b.phone||"").replace(/[^0-9+]/g,"");
+  const src = b.source && b.source !== "LINE" ? `<span class="pill p-src">${esc(b.source)}</span>` : "";
+  let q = "";
+  if (b.status === ST.wait) q = `<button class="qb ok" data-act="ok" data-id="${b.id}">✓ ยืนยันคิว</button><button class="qb no" data-act="cancel" data-id="${b.id}">ไม่รับ</button>`;
+  else if (b.status === ST.ok) q = `<button class="qb ok" data-act="pay" data-id="${b.id}">฿ รับเงิน</button><button class="qb done" data-act="done" data-id="${b.id}">ทำเสร็จแล้ว</button>`;
+  if (b.status === ST.done && !paidBooking(b.id)) q = `<button class="qb ok" data-act="pay" data-id="${b.id}">฿ รับเงิน</button>`;
+  if (tel && b.status !== ST.cancel) q += `<a class="qb tel" href="tel:${esc(tel)}" data-stop="1">โทร</a>`;
+  return `<article class="card s-${c}${isNow?" now":""}" data-open="${b.id}" tabindex="0" aria-label="คิว ${esc(b.nickname)} เวลา ${esc(b.booking_time)}">
+    <div class="time">${esc(b.booking_time)}<small>#${b.id}</small></div>
+    <div><div class="cname">${esc(b.nickname)} <span class="pill p-${c}">${esc(b.status)}</span>${src}</div>
+      <div class="svc">${esc(b.service)}</div>
+      <div class="meta">${b.phone?esc(b.phone)+" · ":""}${b.display_name?"LINE: "+esc(b.display_name):b.source==="LINE"?"LINE":"บันทึกโดยพนักงาน"}${b.note?" · "+esc(b.note):""}</div></div>
+    ${q?`<div class="quick">${q}</div>`:""}
+  </article>`;
+}
+function renderChats(){
+  const q = $("#q").value.trim().toLowerCase();
+  const list = (data.chats||[]).filter(c => !q || ((c.display_name||"") + " " + (c.history||[]).map(m=>m.content).join(" ")).toLowerCase().includes(q));
+  if (!list.length){ $("#view").innerHTML = `<div class="empty"><b>ยังไม่มีแชท</b>ข้อความที่ลูกค้าพิมพ์หาบอทจะแสดงที่นี่</div>`; return; }
+  $("#view").innerHTML = `<div class="chatlist">${list.map((c,i) => {
+    const h = Array.isArray(c.history) ? c.history : [];
+    const lastU = [...h].reverse().find(m => m.role === "user");
+    const nm = c.display_name || "ลูกค้า";
+    const nb = data.bookings.filter(b => b.line_user_id === c.line_user_id && active(b)).length;
+    return `<button class="cl" data-chat="${i}"><div class="row"><div class="av">${esc(nm.slice(0,1))}</div><div style="flex:1"><b>${esc(nm)}</b><span class="meta" style="margin:0">${esc(new Date(c.updated_at).toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"short"}))}${nb?` · ${nb} คิว`:""}</span></div></div><div class="last">${esc(lastU ? lastU.content : "-")}</div></button>`;
+  }).join("")}</div>`;
+}
+
+/* ---------- interactions ---------- */
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
+  tab = t.dataset.t; document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x === t)); render();
+}));
+document.querySelectorAll("#rangeChips .chip").forEach(c => c.addEventListener("click", () => {
+  range = c.dataset.r; document.querySelectorAll("#rangeChips .chip").forEach(x => x.setAttribute("aria-pressed", x === c)); render();
+}));
+$("#q").addEventListener("input", render);
+$("#view").addEventListener("click", e => {
+  if (e.target.closest("[data-stop]")) return;
+  const a = e.target.closest("[data-act]");
+  if (a){ e.stopPropagation(); quickAct(Number(a.dataset.id), a.dataset.act); return; }
+  const o = e.target.closest("[data-open]"); if (o) return openBooking(Number(o.dataset.open));
+  const c = e.target.closest("[data-chat]"); if (c) return openChat(data.chats[Number(c.dataset.chat)]);
+});
+$("#view").addEventListener("keydown", e => { if (e.key === "Enter"){ const o = e.target.closest("[data-open]"); if (o) openBooking(Number(o.dataset.open)); } });
+
+async function setStatus(id, status, notify){
+  const r = await api("set_status", {id, status, notify});
+  const i = data.bookings.findIndex(b => b.id === id); if (i >= 0) data.bookings[i] = r.booking;
+  render();
+  toast(status === ST.ok ? (r.notified ? "ยืนยันคิวและแจ้งลูกค้าทาง LINE แล้ว ✓" : "ยืนยันคิวแล้ว ✓") : status === ST.cancel ? (r.notified ? "ยกเลิกคิวและแจ้งลูกค้าแล้ว" : "ยกเลิกคิวแล้ว") : "บันทึกว่าทำเสร็จแล้ว 💅");
+  return r;
+}
+async function quickAct(id, act){
+  const b = data.bookings.find(x => x.id === id); if (!b) return;
+  const canLine = b.line_user_id && b.line_user_id.startsWith("U");
+  try {
+    if (act === "ok") await setStatus(id, ST.ok, canLine);
+    else if (act === "done") await setStatus(id, ST.done, false);
+    else if (act === "cancel") openBooking(id, true);
+    else if (act === "pay") openPayForm({booking: b});
+  } catch(e){ if (e.message !== "auth") toast("ทำรายการไม่สำเร็จ: " + e.message); }
+}
+
+/* ---------- sheet ---------- */
+let lastFocus = null;
+function openSheet(title, html){
+  lastFocus = document.activeElement;
+  $("#shTitle").innerHTML = title; $("#shBody").innerHTML = html;
+  $("#scrim").classList.add("open"); $("#sheet").classList.add("open");
+  setTimeout(() => $("#shClose").focus(), 50);
+}
+function closeSheet(){ $("#scrim").classList.remove("open"); $("#sheet").classList.remove("open"); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+$("#scrim").addEventListener("click", closeSheet); $("#shClose").addEventListener("click", closeSheet);
+
+function bubbles(h){ return h.length ? `<div class="bubbles">${h.map(m => `<div class="bb ${m.role==="user"?"u":"a"}">${esc(m.content)}</div>`).join("")}</div>` : `<div class="empty" style="padding:18px">ไม่มีข้อความ</div>`; }
+
+function openBooking(id, focusCancel){
+  const b = data.bookings.find(x => x.id === id); if (!b) return;
+  const canLine = b.line_user_id && b.line_user_id.startsWith("U");
+  const chat = (data.chats||[]).find(c => c.line_user_id === b.line_user_id);
+  const tel = String(b.phone||"").replace(/[^0-9+]/g,"");
+  const acts = [];
+  if (b.status !== ST.ok && b.status !== ST.done) acts.push(`<button class="qb ok" data-s="${ST.ok}">✓ ยืนยันคิว</button>`);
+  if (b.status !== ST.done && b.status !== ST.cancel) acts.push(`<button class="qb done" data-s="${ST.done}">ทำเสร็จแล้ว</button>`);
+  if (b.status !== ST.cancel && !paidBooking(b.id)) acts.push(`<button class="qb ok" data-pay="1">฿ รับเงิน</button>`);
+  if (b.status !== ST.cancel) acts.push(`<button class="qb no" data-s="${ST.cancel}">ยกเลิกคิว</button>`);
+  if (b.status === ST.cancel || b.status === ST.done) acts.push(`<button class="qb" data-s="${ST.wait}">กลับเป็นรอยืนยัน</button>`);
+  openSheet(`${esc(b.nickname)} <small>คิว #${b.id} · ${esc(thDay(b.booking_date))} ${esc(b.booking_time)} น.</small>`, `
+    <dl class="kv">
+      <dt>สถานะ</dt><dd><span class="pill p-${stCls(b.status)}">${esc(b.status)}</span></dd>
+      <dt>บริการ</dt><dd>${esc(b.service)}</dd>
+      <dt>เบอร์โทร</dt><dd>${b.phone?`<a href="tel:${esc(tel)}" style="color:var(--rose);font-weight:600">${esc(b.phone)}</a>`:"-"}</dd>
+      <dt>ช่องทาง</dt><dd>${esc(b.source||"LINE")}${b.display_name?` · ${esc(b.display_name)}`:""}</dd>
+      <dt>จองเมื่อ</dt><dd>${esc(new Date(b.created_at).toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"short"}))}</dd>
+    </dl>
+    ${canLine ? `<label class="notify"><input type="checkbox" id="shNotify" checked> แจ้งลูกค้าทาง LINE อัตโนมัติเมื่อยืนยันหรือยกเลิก</label>` : ""}
+    <div class="bigacts">${acts.join("")}</div>
+    <div class="sect">หมายเหตุ</div>
+    <label class="field"><textarea id="shNote" rows="2" placeholder="เช่น ลายที่ลูกค้าเลือก ทรงเล็บ">${esc(b.note||"")}</textarea></label>
+    <button class="qb" id="shSaveNote">บันทึกหมายเหตุ</button>
+    ${chat ? `<div class="sect">ข้อความที่ลูกค้าพิมพ์</div>${bubbles(chat.history||[])}` : ""}
+  `);
+  $("#shBody").querySelectorAll("[data-s]").forEach(btn => btn.addEventListener("click", async () => {
+    btn.disabled = true;
+    try { await setStatus(id, btn.dataset.s, !!($("#shNotify") && $("#shNotify").checked)); closeSheet(); }
+    catch(e){ btn.disabled = false; if (e.message !== "auth") toast("ทำรายการไม่สำเร็จ: " + e.message); }
+  }));
+  const pb = $("#shBody [data-pay]"); if (pb) pb.addEventListener("click", () => openPayForm({booking: b}));
+  $("#shSaveNote").addEventListener("click", async () => {
+    try { const r = await api("edit_note", {id, note: $("#shNote").value}); const i = data.bookings.findIndex(x => x.id === id); data.bookings[i] = r.booking; render(); toast("บันทึกหมายเหตุแล้ว"); }
+    catch(e){ if (e.message !== "auth") toast("บันทึกไม่สำเร็จ: " + e.message); }
+  });
+  if (focusCancel) setTimeout(() => { const c = $("#shBody [data-s='ยกเลิก']"); c && c.focus(); }, 80);
+}
+function openChat(c){
+  const nb = data.bookings.filter(b => b.line_user_id === c.line_user_id);
+  openSheet(`${esc(c.display_name||"ลูกค้า")} <small>แชทล่าสุด ${esc(new Date(c.updated_at).toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"short"}))}</small>`,
+    `${nb.length ? `<div class="sect" style="margin-top:0">คิวของลูกค้าคนนี้</div>${nb.map(b => `<div class="meta" style="margin-bottom:6px">#${b.id} · ${esc(thDay(b.booking_date))} ${esc(b.booking_time)} · ${esc(b.service)} · <span class="pill p-${stCls(b.status)}">${esc(b.status)}</span></div>`).join("")}` : ""}
+     <div class="sect">ข้อความทั้งหมด</div>${bubbles(c.history||[])}
+     <p class="meta" style="margin-top:14px">ตอบลูกค้าได้ที่แอป LINE Official Account ของร้าน</p>`);
+}
+
+/* add booking */
+$("#fab").addEventListener("click", () => {
+  const today = data ? data.today : new Date().toISOString().slice(0,10);
+  const times = []; for (let h = 9; h <= 20; h++) for (const m of ["00","30"]) if (!(h === 20 && m === "30")) times.push(`${String(h).padStart(2,"0")}:${m}`);
+  openSheet("เพิ่มคิว <small>ลูกค้า walk-in หรือโทรมาจอง</small>", `
+    <form id="addForm">
+      <label class="field"><span>ชื่อเล่นลูกค้า *</span><input name="nickname" required maxlength="60" autocomplete="off"></label>
+      <label class="field"><span>เบอร์โทร</span><input name="phone" inputmode="tel" maxlength="30" autocomplete="off"></label>
+      <label class="field"><span>บริการ *</span><input name="service" required maxlength="200" list="svcList" placeholder="เช่น ทาสีเจลมือ + เพ้นท์ 2 เล็บ"></label>
+      <datalist id="svcList"><option>ทาสีเจลมือ</option><option>ทาสีเจลเท้า</option><option>ทาสีเจลมือ + เท้า</option><option>ต่อเล็บ PVC + สีเจล</option><option>ต่อเล็บเจล + ทาสีพื้น</option><option>สปามือ</option><option>สปาเท้า</option><option>ถอดเจล</option></datalist>
+      <div class="row2">
+        <label class="field"><span>วันที่ *</span><input type="date" name="booking_date" required value="${today}" min="${today}"></label>
+        <label class="field"><span>เวลา *</span><select name="booking_time" required>${times.map(t => `<option>${t}</option>`).join("")}</select></label>
+      </div>
+      <label class="field"><span>ช่องทาง</span><select name="source"><option>หน้าร้าน</option><option>โทรศัพท์</option><option>LINE</option></select></label>
+      <label class="field"><span>หมายเหตุ</span><textarea name="note" rows="2" maxlength="300"></textarea></label>
+      <button class="btn primary" type="submit" style="width:100%;justify-content:center;height:50px">บันทึกคิว</button>
+    </form>`);
+  $("#addForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(e.target).entries());
+    const btn = e.target.querySelector("button[type=submit]"); btn.disabled = true;
+    try { const r = await api("add_booking", f); data.bookings.push(r.booking); seenIds.add(r.booking.id);
+      data.bookings.sort((a,b) => (a.booking_date+a.booking_time).localeCompare(b.booking_date+b.booking_time) || a.id-b.id);
+      closeSheet(); render(); toast(`บันทึกคิว #${r.booking.id} แล้ว ✓`); }
+    catch(err){ btn.disabled = false; if (err.message !== "auth") toast("บันทึกไม่สำเร็จ: " + err.message); }
+  });
+});
+
+/* excel */
+$("#btnXls").addEventListener("click", () => {
+  if (!data) return;
+  if (!window.XLSX){ toast("กำลังโหลดตัวสร้างไฟล์ ลองอีกครั้งในไม่กี่วินาที"); return; }
+  const rows = data.bookings.map(b => ({"เลขคิว":b.id,"วันที่":b.booking_date,"เวลา":b.booking_time,"ชื่อเล่น":b.nickname,"เบอร์โทร":b.phone||"","บริการ":b.service,"หมายเหตุ":b.note||"","สถานะ":b.status,"ช่องทาง":b.source||"LINE","ชื่อ LINE":b.display_name||"","จองเมื่อ":new Date(b.created_at).toLocaleString("th-TH")}));
+  const chats = (data.chats||[]).flatMap(c => (c.history||[]).map(m => ({"ลูกค้า (LINE)":c.display_name||"","ผู้พิมพ์":m.role==="user"?"ลูกค้า":"ร้าน/บอท","ข้อความ":m.content})));
+  const wb = XLSX.utils.book_new();
+  const ws = XLSX.utils.json_to_sheet(rows.length ? rows : [{"เลขคิว":"ยังไม่มีคิว"}]);
+  ws["!cols"] = [{wch:7},{wch:11},{wch:7},{wch:14},{wch:13},{wch:32},{wch:28},{wch:11},{wch:10},{wch:16},{wch:20}];
+  XLSX.utils.book_append_sheet(wb, ws, "คิวจอง");
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(chats.length ? chats : [{"ข้อความ":"ยังไม่มีแชท"}]), "แชทลูกค้า");
+  XLSX.writeFile(wb, `SugarNail_คิว_${data.today}.xlsx`);
+});
+
+/* toast + chime */
+function toast(t){ const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 3200); }
+function chime(){
+  try { const A = window.AudioContext || window.webkitAudioContext; const ctx = chime.ctx || (chime.ctx = new A());
+    [880, 1320].forEach((f, i) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = f; o.type = "sine";
+      g.gain.setValueAtTime(0.0001, ctx.currentTime + i*.18); g.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + i*.18 + .02); g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i*.18 + .5);
+      o.connect(g).connect(ctx.destination); o.start(ctx.currentTime + i*.18); o.stop(ctx.currentTime + i*.18 + .55); });
+  } catch(e){}
+}
+
+
+/* ---------- Thai e-slip QR (BOT slip-verify mini QR) ---------- */
+const BANKS = {"002":"ธนาคารกรุงเทพ","004":"ธนาคารกสิกรไทย","006":"ธนาคารกรุงไทย","011":"ธนาคารทหารไทยธนชาต (ttb)","014":"ธนาคารไทยพาณิชย์","017":"ธนาคารซิตี้แบงก์","022":"ธนาคารซีไอเอ็มบี ไทย","024":"ธนาคารยูโอบี","025":"ธนาคารกรุงศรีอยุธยา","030":"ธนาคารออมสิน","031":"ธนาคารเอชเอสบีซี","033":"ธนาคารอาคารสงเคราะห์","034":"ธ.ก.ส.","066":"ธนาคารอิสลามแห่งประเทศไทย","067":"ธนาคารทิสโก้","069":"ธนาคารเกียรตินาคินภัทร","070":"ธนาคารไอซีบีซี (ไทย)","071":"ธนาคารไทยเครดิต","073":"ธนาคารแลนด์ แอนด์ เฮ้าส์","098":"ธนาคาร SME D Bank"};
+function tlv(str){ const o = {}; let i = 0; while (i + 4 <= str.length){ const t = str.slice(i, i+2), l = parseInt(str.slice(i+2, i+4), 10); if (!(l >= 0)) return null; o[t] = str.slice(i+4, i+4+l); i += 4 + l; } return o; }
+function crc16(str){ let c = 0xFFFF; for (let i = 0; i < str.length; i++){ c ^= str.charCodeAt(i) << 8; for (let j = 0; j < 8; j++) c = (c & 0x8000) ? ((c << 1) ^ 0x1021) & 0xFFFF : (c << 1) & 0xFFFF; } return c.toString(16).toUpperCase().padStart(4, "0"); }
+function parseSlipQR(str){
+  str = String(str || "").trim(); const top = tlv(str); if (!top || !top["00"]) return null;
+  const inner = tlv(top["00"]); if (!inner) return null;
+  const i91 = str.lastIndexOf("91"); let valid = null;
+  if (i91 > 0) valid = crc16(str.slice(0, i91 + 4)) === str.slice(i91 + 4).toUpperCase().padStart(4, "0");
+  if (inner["00"] === "000001" && inner["01"] && inner["02"]) return {kind: "bank", bank: inner["01"], ref: inner["02"], valid};
+  if (inner["00"] === "01" && inner["01"] === "01" && inner["03"]) return {kind: "truemoney", bank: null, ref: inner["03"], valid};
+  return null;
+}
+function loadImg(file){ return new Promise((res, rej) => { const img = new Image(), url = URL.createObjectURL(file); img.onload = () => { res(img); setTimeout(() => URL.revokeObjectURL(url), 1000); }; img.onerror = () => rej(new Error("เปิดรูปไม่ได้")); img.src = url; }); }
+async function scanSlipQR(file){
+  if (!window.jsQR) return null;
+  try {
+    const img = await loadImg(file);
+    for (const max of [1600, 1000, 2400]){
+      const k = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      const g = c.getContext("2d", {willReadFrequently: true}); g.drawImage(img, 0, 0, c.width, c.height);
+      const d = g.getImageData(0, 0, c.width, c.height);
+      const r = jsQR(d.data, c.width, c.height, {inversionAttempts: "attemptBoth"});
+      if (r && r.data){ const p = parseSlipQR(r.data); if (p) return {...p, raw: r.data}; }
+    }
+  } catch(e){}
+  return null;
+}
+
+
+/* ---------- roles & team ---------- */
+const ROLE_TH = {
+  owner:{label:"เจ้าของ", icon:"👑", can:["ดูคิวและจัดการคิว","รับเงิน บันทึกสลิป","ดูบัญชีรายได้ทั้งหมด","ยกเลิกรายการรับเงิน","สร้างบัญชีและกำหนดตำแหน่งทีมงาน"], no:[]},
+  accountant:{label:"บัญชี", icon:"🧮", can:["ดูคิว","รับเงิน บันทึกสลิป","ดูบัญชีรายได้ทั้งหมด","ยกเลิกรายการรับเงิน","ดูสลิปย้อนหลัง"], no:["จัดการทีมงาน"]},
+  manager:{label:"ผู้จัดการร้าน", icon:"🌸", can:["ดูคิวและจัดการคิว","รับเงิน บันทึกสลิป","ดูบัญชีรายได้ทั้งหมด","ดูสลิปย้อนหลัง"], no:["ยกเลิกรายการรับเงิน","จัดการทีมงาน"]},
+  staff:{label:"พนักงานทำเล็บ", icon:"💅", can:["ดูคิวและจัดการคิว","รับเงิน บันทึกสลิป","ดูรายการรับเงินวันนี้/เมื่อวาน"], no:["ดูบัญชีรายได้","ยกเลิกรายการรับเงิน"]},
+};
+const ROLE_ORDER = ["owner","accountant","manager","staff"];
+const CAN = {
+  finance: r => ["owner","accountant","manager"].includes(r),
+  void: r => ["owner","accountant"].includes(r),
+};
+const roleCard = (r, asButton, pressed) => {
+  const R = ROLE_TH[r];
+  const inner = `<div class="ri">${R.icon}</div><b>${R.label}</b><ul>${R.can.map(x => `<li>${x}</li>`).join("")}${R.no.map(x => `<li class="no">${x}</li>`).join("")}</ul>`;
+  return asButton ? `<button type="button" class="rolecard r-${r}" data-role="${r}" aria-pressed="${!!pressed}">${inner}</button>` : `<div class="rolecard r-${r}">${inner}</div>`;
+};
+let team = [], meId = null;
+async function loadTeam(){
+  $("#roleGuide").innerHTML = ROLE_ORDER.map(r => roleCard(r, false)).join("");
+  try { const r = await api("team_list"); team = r.team || []; meId = r.me; renderTeam(); }
+  catch(e){ if (e.message !== "auth") $("#teamList").innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+}
+function renderTeam(){
+  const on = team.filter(m => m.active).length;
+  $("#teamCount").textContent = `ใช้งาน ${on} คน${team.length - on ? ` · ปิดสิทธิ์ ${team.length - on} คน` : ""}`;
+  $("#teamList").innerHTML = team.length ? team.map((m, i) => {
+    const me = m.id === meId;
+    return `<div class="member${m.active ? "" : " off"}" style="animation-delay:${i * 40}ms">
+      <div class="av">${esc((m.name || "?").slice(0, 1))}</div>
+      <div><div class="nm">${esc(m.name)} <span class="rpill rp-${m.role}">${ROLE_TH[m.role]?.icon || ""} ${ROLE_TH[m.role]?.label || m.role}</span>${me ? `<span class="rpill" style="background:var(--mute2);color:var(--ink2)">คุณ</span>` : ""}${m.active ? "" : `<span class="rpill" style="background:#f3e6eb;color:#9b7a89">ปิดสิทธิ์</span>`}</div>
+        <div class="meta" style="margin:2px 0 0">${m.last_login_at ? "เข้าใช้ล่าสุด " + esc(new Date(m.last_login_at).toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"short"})) : "ยังไม่เคยเข้าใช้"}</div></div>
+      <div class="acts">${me ? "" : `<select data-mrole="${m.id}" aria-label="ตำแหน่งของ ${esc(m.name)}">${ROLE_ORDER.map(r => `<option value="${r}"${r === m.role ? " selected" : ""}>${ROLE_TH[r].label}</option>`).join("")}</select>
+        <button class="qb ${m.active ? "no" : "ok"}" data-mactive="${m.id}" data-to="${m.active ? "0" : "1"}">${m.active ? "ปิดสิทธิ์" : "เปิดสิทธิ์"}</button>`}</div>
+    </div>`;
+  }).join("") : `<div class="empty"><b>ยังไม่มีทีมงาน</b>กด “เพิ่มทีมงาน” เพื่อสร้างบัญชีแรก</div>`;
+}
+$("#teamList").addEventListener("change", async e => {
+  const sel = e.target.closest("[data-mrole]"); if (!sel) return;
+  const id = Number(sel.dataset.mrole), m = team.find(x => x.id === id); const prev = m.role;
+  sel.disabled = true;
+  try { const r = await api("team_update", {id, role: sel.value}); Object.assign(m, r.member); toast(`เปลี่ยน ${m.name} เป็น ${ROLE_TH[m.role].label} แล้ว`); renderTeam(); }
+  catch(err){ sel.value = prev; sel.disabled = false; if (err.message !== "auth") toast(err.message); }
+});
+$("#teamList").addEventListener("click", async e => {
+  const b = e.target.closest("[data-mactive]"); if (!b) return;
+  const id = Number(b.dataset.mactive), m = team.find(x => x.id === id), to = b.dataset.to === "1";
+  b.disabled = true;
+  try { const r = await api("team_update", {id, active: to}); Object.assign(m, r.member); toast(to ? `เปิดสิทธิ์ ${m.name} แล้ว` : `ปิดสิทธิ์ ${m.name} แล้ว PIN นี้ใช้ไม่ได้ทันที`); renderTeam(); }
+  catch(err){ b.disabled = false; if (err.message !== "auth") toast(err.message); }
+});
+$("#btnAddMember").addEventListener("click", () => {
+  let picked = "";
+  openSheet(`เพิ่มทีมงาน <small>เลือกตำแหน่งก่อน แล้วตั้งชื่อและ PIN</small>`, `
+    <form id="mForm" autocomplete="off">
+      <div class="sect" style="margin-top:0">1. เลือกตำแหน่ง</div>
+      <div class="rolegrid picker" id="rolePick">${ROLE_ORDER.map(r => roleCard(r, true, false)).join("")}</div>
+      <div class="sect">2. ข้อมูลทีมงาน</div>
+      <label class="field"><span>ชื่อที่ใช้ในร้าน *</span><input id="mName" maxlength="60" required placeholder="เช่น พี่จอย, น้องมิ้นท์"></label>
+      <div class="pinrow">
+        <label class="field"><span>ตั้ง PIN 4–8 หลัก *</span><input id="mPin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" maxlength="8" required autocomplete="new-password"></label>
+        <label class="field"><span>ยืนยัน PIN *</span><input id="mPin2" type="password" inputmode="numeric" pattern="[0-9]{4,8}" maxlength="8" required autocomplete="new-password"></label>
+      </div>
+      <div id="mErr"></div>
+      <button class="btn primary" type="submit" id="mSubmit" style="width:100%;justify-content:center;height:54px;font-size:17px" disabled>เลือกตำแหน่งก่อน</button>
+    </form>`);
+  const sync = () => { const b = $("#mSubmit"); b.disabled = !picked; b.textContent = picked ? `สร้างบัญชี${ROLE_TH[picked].label}` : "เลือกตำแหน่งก่อน"; };
+  $("#rolePick").addEventListener("click", e => {
+    const c = e.target.closest("[data-role]"); if (!c) return;
+    picked = c.dataset.role;
+    document.querySelectorAll("#rolePick [data-role]").forEach(x => x.setAttribute("aria-pressed", x === c));
+    sync(); setTimeout(() => $("#mName").focus(), 50);
+  });
+  $("#mForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const name = $("#mName").value.trim(), p1 = $("#mPin").value.trim(), p2 = $("#mPin2").value.trim();
+    const err = t => $("#mErr").innerHTML = `<div class="err">${esc(t)}</div>`;
+    if (!picked) return err("กรุณาเลือกตำแหน่ง");
+    if (!name) return err("กรุณาใส่ชื่อ");
+    if (!/^\d{4,8}$/.test(p1)) return err("PIN ต้องเป็นตัวเลข 4–8 หลัก");
+    if (p1 !== p2) return err("PIN สองช่องไม่ตรงกัน");
+    const b = $("#mSubmit"); b.disabled = true; b.textContent = "กำลังสร้าง…";
+    try {
+      await api("team_add", {name, new_pin: p1, role: picked});
+      $("#shBody").innerHTML = `<div class="success"><svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45"/><path d="M30 52l13 13 27-29"/></svg><b>${esc(name)}</b><div class="meta">สร้างบัญชี ${ROLE_TH[picked].icon} ${ROLE_TH[picked].label} แล้ว<br>แจ้ง PIN ให้ทีมงานคนนี้ทราบแบบส่วนตัวนะคะ</div></div>`;
+      chime(); setTimeout(() => { closeSheet(); loadTeam(); }, 1700);
+    } catch(ex){ sync(); if (ex.message !== "auth") err(ex.message); }
+  });
+});
+
+/* ---------- sections & role ---------- */
+let role = "staff", sec = "queue";
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const bkk = (off = 0) => new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Bangkok"}).format(new Date(Date.now() + off*86400000));
+const dkey = iso => new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Bangkok"}).format(new Date(iso));
+const money = n => Number(n||0).toLocaleString("th-TH",{maximumFractionDigits:2});
+const hm = iso => new Date(iso).toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Bangkok"});
+function setRole(r){
+  role = r || "staff";
+  $("#navFin").classList.toggle("hidden", !CAN.finance(role));
+  $("#navTeam").classList.toggle("hidden", role !== "owner");
+  $("#staffRole").textContent = ROLE_TH[role]?.label || "กำลังใช้งาน";
+  document.body.classList.add("has-snav");
+  if ((!CAN.finance(role) && sec === "fin") || (role !== "owner" && sec === "team")) showSec("queue");
+  requestAnimationFrame(moveInk);
+}
+function moveInk(){
+  const b = $(`#snav button[data-sec="${sec}"]`), ink = $("#snavInk");
+  if (!b || !b.offsetWidth) return;
+  ink.style.left = b.offsetLeft + "px"; ink.style.width = b.offsetWidth + "px";
+}
+let rsz; window.addEventListener("resize", () => { moveInk(); movePInk(); clearTimeout(rsz); rsz = setTimeout(() => { if (fin && sec === "fin") drawChart(series(period), sums(period), false); }, 150); });
+document.querySelectorAll("#snav button").forEach(b => b.addEventListener("click", () => showSec(b.dataset.sec)));
+function showSec(s){
+  if (s === "fin" && !CAN.finance(role)) return;
+  if (s === "team" && role !== "owner") return;
+  sec = s;
+  document.querySelectorAll("#snav button").forEach(b => { if (b.dataset.sec === s) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+  [["queue","#secQueue"],["pay","#secPay"],["fin","#secFin"],["team","#secTeam"]].forEach(([k, id]) => {
+    const el = $(id); const on = k === s;
+    el.classList.toggle("hidden", !on);
+    if (on){ el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; }
+  });
+  $("#fab").classList.toggle("hidden", s !== "queue");
+  moveInk(); window.scrollTo({top:0, behavior: reduce ? "auto" : "smooth"});
+  if (s === "pay") renderPay(true);
+  if (s === "fin") loadFinance();
+  if (s === "team") loadTeam();
+}
+
+function countUp(el, to){
+  const from = Number(el.dataset.v || 0); el.dataset.v = to;
+  if (reduce || from === to){ el.textContent = money(to); return; }
+  const t0 = performance.now(), dur = 900;
+  const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = money(Math.round((from + (to - from) * e) * 100) / 100); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+
+const MENU = [
+  {n:"ทาสีเจลมือ", p:200, alias:["เจลมือ"]},
+  {n:"ทาสีเจลเท้า", p:250, alias:["เจลเท้า"]},
+  {n:"ต่อเล็บ PVC+สีเจล", p:499, alias:["ต่อเล็บ PVC + สีเจล","ต่อเล็บ PVC","ต่อเล็บ pvc"]},
+  {n:"ต่อเล็บเจล+ทาสีพื้น", p:550, alias:["ต่อเล็บเจล + ทาสีพื้น","ต่อเล็บเจล"]},
+  {n:"เฟรนช์/ออมเบร", p:100, alias:["เฟรนช์","ออมเบร"]},
+  {n:"เพ้นท์/ติดอะไหล่", p:20, per:true, alias:["เพ้นท์","ติดอะไหล่","อะไหล่"]},
+  {n:"สปามือ", p:250},
+  {n:"สปาเท้า", p:300},
+  {n:"ถอดเจล", p:100, alias:["ล้างเจล"]},
+];
+/* ---------- payments ---------- */
+let payments = [], payDay = 0;
+const paidBooking = id => payments.some(p => p.booking_id === id && !p.voided);
+const MI = {"เงินสด":["cash","💵"],"โอน/พร้อมเพย์":["tr","📱"],"บัตร":["card","💳"]};
+async function loadPayments(silent){
+  try { const r = await api("payments", {from: bkk(-1), to: bkk(0)}); payments = r.payments || []; if (sec === "pay") renderPay(); }
+  catch(e){ if (!silent && e.message !== "auth") toast("โหลดรายการรับเงินไม่สำเร็จ"); }
+}
+document.querySelectorAll("[data-pd]").forEach(c => c.addEventListener("click", () => {
+  payDay = Number(c.dataset.pd); document.querySelectorAll("[data-pd]").forEach(x => x.setAttribute("aria-pressed", x === c)); renderPay(true);
+}));
+function renderPay(animate){
+  const day = bkk(-payDay);
+  const list = payments.filter(p => dkey(p.paid_at) === day);
+  const live = list.filter(p => !p.voided);
+  const total = live.reduce((s, p) => s + Number(p.amount), 0);
+  $("#payHeroLbl").textContent = payDay ? "รับเงินเมื่อวาน" : "รับเงินวันนี้";
+  if (animate) $("#payTotal").dataset.v = 0;
+  countUp($("#payTotal"), total);
+  const by = m => live.filter(p => p.method === m).reduce((s, p) => s + Number(p.amount), 0);
+  $("#paySplit").innerHTML = `<span class="mchip">${live.length} รายการ</span>` + Object.keys(MI).map(m => by(m) ? `<span class="mchip">${MI[m][1]} ${m === "โอน/พร้อมเพย์" ? "โอน" : m} ${money(by(m))}</span>` : "").join("");
+  // unpaid bookings today
+  let up = [];
+  if (!payDay && data) up = data.bookings.filter(b => b.booking_date === data.today && (b.status === ST.ok || b.status === ST.done) && !paidBooking(b.id));
+  $("#unpaidWrap").innerHTML = up.length ? `<div class="h3">คิววันนี้ที่ยังไม่ได้รับเงิน <small>${up.length} คิว</small></div><div class="unpaid">${up.map(b => `
+    <div class="up-card"><div class="t">${esc(b.booking_time)}</div><div class="n">${esc(b.nickname)}</div><div class="s">${esc(b.service)}</div><button class="qb ok" data-upay="${b.id}">฿ รับเงิน</button></div>`).join("")}</div>` : "";
+  $("#payList").innerHTML = list.length ? list.map((p, i) => `
+    <div class="pay${p.voided ? " void" : ""}" style="animation-delay:${Math.min(i, 12) * 40}ms" data-pid="${p.id}" tabindex="0" role="button">
+      <div class="mi ${MI[p.method]?.[0] || "cash"}">${MI[p.method]?.[1] || "฿"}</div>
+      <div><div class="nm">${esc(p.customer_name || p.sender_name || "ลูกค้า")}${p.voided ? " · ยกเลิกแล้ว" : ""}</div>
+        <div class="meta" style="margin:0">${hm(p.paid_at)} · ${esc(p.method)}${p.service ? " · " + esc(p.service) : ""}</div>
+        ${p.has_slip ? `<button class="slipbtn" data-slip="${p.id}">ดูสลิป</button>` : ""}</div>
+      <div class="amt">${money(p.amount)}<small>${esc(p.staff_name || "")}</small></div>
+    </div>`).join("") : `<div class="empty"><b>ยังไม่มีรายการ</b>${payDay ? "เมื่อวานไม่มีการบันทึกรับเงิน" : "กด “บันทึกสลิปโอน” หรือ “รับเงินสด / บัตร” เพื่อเริ่ม"}</div>`;
+}
+$("#secPay").addEventListener("click", e => {
+  const s = e.target.closest("[data-slip]"); if (s){ e.stopPropagation(); return showSlip(Number(s.dataset.slip)); }
+  const u = e.target.closest("[data-upay]"); if (u){ const b = data.bookings.find(x => x.id === Number(u.dataset.upay)); return openPayForm({booking: b}); }
+  const r = e.target.closest("[data-pid]"); if (r){ const p = payments.find(x => x.id === Number(r.dataset.pid)); if (p) openPayment(p); }
+});
+$("#btnScan").addEventListener("click", () => openPayForm({method: "โอน/พร้อมเพย์", pick: true}));
+$("#btnCash").addEventListener("click", () => openPayForm({method: "เงินสด"}));
+
+async function showSlip(id){
+  openSheet(`สลิป <small>รายการ #${id}</small>`, `<div class="shimmer" style="height:320px;border-radius:16px"></div>`);
+  try { const r = await api("slip_url", {id}); $("#shBody").innerHTML = `<img class="slipimg" src="${esc(r.url)}" alt="รูปสลิปรายการ ${id}">`; }
+  catch(e){ $("#shBody").innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+}
+function openPayment(p){
+  openSheet(`${money(p.amount)} บาท <small>รายการ #${p.id} · ${esc(new Date(p.paid_at).toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"short"}))}</small>`, `
+    <dl class="kv">
+      <dt>วิธีชำระ</dt><dd>${esc(p.method)}</dd>
+      <dt>ลูกค้า</dt><dd>${esc(p.customer_name || "-")}</dd>
+      <dt>บริการ</dt><dd>${esc(p.service || "-")}</dd>
+      ${p.sender_name ? `<dt>ผู้โอน</dt><dd>${esc(p.sender_name)}${p.bank ? " · " + esc(p.bank) : ""}</dd>` : ""}
+      ${p.slip_ref ? `<dt>เลขอ้างอิง</dt><dd>${esc(p.slip_ref)}</dd>` : ""}
+      ${p.booking_id ? `<dt>คิว</dt><dd>#${p.booking_id}</dd>` : ""}
+      <dt>รับโดย</dt><dd>${esc(p.staff_name || "-")}</dd>
+      ${p.note ? `<dt>หมายเหตุ</dt><dd>${esc(p.note)}</dd>` : ""}
+      ${p.voided ? `<dt>สถานะ</dt><dd><span class="pill p-cancel">ยกเลิกแล้ว</span> ${esc(p.void_reason || "")}</dd>` : ""}
+    </dl>
+    ${p.has_slip ? `<button class="btn" id="pvSlip" style="width:100%;justify-content:center;margin-bottom:10px">ดูรูปสลิป</button>` : ""}
+    ${CAN.void(role) && !p.voided ? `<div class="sect">ยกเลิกรายการ (เจ้าของ / ฝ่ายบัญชี)</div>
+      <label class="field"><span>เหตุผล</span><input id="pvReason" maxlength="200" placeholder="เช่น บันทึกซ้ำ ยอดผิด"></label>
+      <button class="qb no" id="pvVoid" style="width:100%;justify-content:center;height:46px">ยกเลิกรายการนี้</button>` : ""}`);
+  const s = $("#pvSlip"); if (s) s.addEventListener("click", () => showSlip(p.id));
+  const v = $("#pvVoid"); if (v) v.addEventListener("click", async () => {
+    v.disabled = true;
+    try { await api("void_payment", {id: p.id, reason: $("#pvReason").value}); toast("ยกเลิกรายการแล้ว"); closeSheet(); await loadPayments(); renderPay(); if (sec === "fin") loadFinance(); }
+    catch(e){ v.disabled = false; if (e.message !== "auth") toast(e.message); }
+  });
+}
+
+function compress(file, max = 1400){
+  return new Promise((resolve, reject) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      const dataUrl = c.toDataURL("image/jpeg", .82); resolve({dataUrl, b64: dataUrl.split(",")[1]});
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("เปิดรูปไม่ได้")); };
+    img.src = url;
+  });
+}
+function localDT(d = new Date()){ const p = n => String(n).padStart(2,"0"); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; }
+
+function openPayForm({booking = null, method = "เงินสด", pick = false} = {}){
+  let slipB64 = "", m = method;
+  const todays = data ? data.bookings.filter(b => b.booking_date === data.today && b.status !== ST.cancel && !paidBooking(b.id)) : [];
+  openSheet(`รับเงิน <small>${booking ? `คิว #${booking.id} · ${esc(booking.nickname)}` : "บันทึกรายการรับเงิน"}</small>`, `
+    <form id="payForm" autocomplete="off">
+      <div class="seg" id="mseg">
+        <button type="button" data-m="เงินสด">💵 เงินสด</button>
+        <button type="button" data-m="โอน/พร้อมเพย์">📱 โอน</button>
+        <button type="button" data-m="บัตร">💳 บัตร</button>
+      </div>
+      <div id="slipZone"></div>
+      <label class="field"><span>ยอดเงิน (บาท) *</span><input class="amtin" name="amount" id="pfAmt" inputmode="decimal" required placeholder="0"></label>
+      <div class="quickamt">${[200,250,300,450,499,550,700].map(v => `<button type="button" data-amt="${v}">${v}</button>`).join("")}</div>
+      ${!booking && todays.length ? `<label class="field"><span>ผูกกับคิววันนี้</span><select name="booking_id" id="pfBk"><option value="">— ไม่ผูกคิว —</option>${todays.map(b => `<option value="${b.id}">${esc(b.booking_time)} · ${esc(b.nickname)} · ${esc(b.service)}</option>`).join("")}</select></label>` : ""}
+      <div class="row2">
+        <label class="field"><span>ชื่อลูกค้า</span><input name="customer_name" id="pfName" maxlength="60" value="${esc(booking?.nickname || "")}"></label>
+        <label class="field"><span>เวลาที่รับเงิน</span><input type="datetime-local" name="paid_at" id="pfAt" value="${localDT()}"></label>
+      </div>
+      <div class="field" style="margin-bottom:6px"><span>บริการ (เลือกได้หลายอย่าง)</span></div>
+      <div class="svcpick" id="svcPick"></div>
+      <label class="field"><span>บริการอื่น ๆ (ถ้ามี)</span><input id="pfSvcOther" maxlength="120" placeholder="เช่น ลายพิเศษ ต่อเล็บยาวพิเศษ"></label>
+      <input type="hidden" name="service" id="pfSvc">
+      <div class="svcsum" id="svcSum"></div>
+      <label class="field"><span>หมายเหตุ</span><input name="note" maxlength="300"></label>
+      ${booking && booking.status !== ST.done ? `<label class="notify"><input type="checkbox" id="pfDone" checked> ปิดคิวนี้เป็น “เสร็จแล้ว” ด้วย</label>` : ""}
+      <div id="pfErr"></div>
+      <button class="btn primary" type="submit" style="width:100%;justify-content:center;height:54px;font-size:17px">บันทึกรับเงิน</button>
+    </form>`);
+  const zone = $("#slipZone");
+  const setM = v => {
+    m = v; document.querySelectorAll("#mseg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === v));
+    if (v === "โอน/พร้อมเพย์"){ if (!zone.dataset.on){ zone.dataset.on = 1; drawDrop(); } } else { zone.dataset.on = ""; zone.innerHTML = ""; slipB64 = ""; }
+  };
+  const drawDrop = () => {
+    zone.innerHTML = `<label class="drop"><input type="file" accept="image/*" id="pfFile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.2"/></svg><b>แนบรูปสลิป</b><span>ถ่ายรูปหรือเลือกจากอัลบั้ม ระบบจะอ่านยอดเงินให้อัตโนมัติ</span></label>
+      <div class="sect" style="margin:0 0 8px">ข้อมูลจากสลิป</div>
+      <div class="row2"><label class="field"><span>ชื่อผู้โอน</span><input name="sender_name" id="pfSender" maxlength="80"></label><label class="field"><span>ธนาคาร</span><input name="bank" id="pfBank" maxlength="60"></label></div>
+      <label class="field"><span>เลขอ้างอิงในสลิป (กันบันทึกซ้ำ)</span><input name="slip_ref" id="pfRef" maxlength="60"></label>`;
+    $("#pfFile").addEventListener("change", onFile);
+  };
+  async function onFile(e){
+    const f = e.target.files[0]; if (!f) return;
+    let c; try { c = await compress(f); } catch(err){ toast(err.message); return; }
+    slipB64 = c.b64;
+    const drop = zone.querySelector(".drop");
+    drop.outerHTML = `<div class="slipview"><div class="scan" id="pfScan"><img src="${c.dataUrl}" alt="ตัวอย่างสลิป"></div><div><div class="readbox" id="pfRead"><b>กำลังอ่านสลิป…</b><div class="shimmer"></div><div class="shimmer" style="width:70%"></div></div><button type="button" class="slipbtn" id="pfRe" style="margin-top:8px">เปลี่ยนรูป</button></div></div>`;
+    $("#pfRe").addEventListener("click", () => { slipB64 = ""; drawDrop(); });
+    const rb = () => $("#pfRead");
+    // 1) QR on the slip: sending bank + transaction ref (exact, offline)
+    const qr = await scanSlipQR(f);
+    if (qr){
+      if (qr.ref) $("#pfRef").value = qr.ref;
+      if (qr.bank && BANKS[qr.bank]) $("#pfBank").value = BANKS[qr.bank];
+      if (qr.kind === "truemoney") $("#pfBank").value = "TrueMoney Wallet";
+      if (rb()) rb().innerHTML = `<b>พบ QR สลิป ✓</b><div>${esc(qr.kind === "truemoney" ? "TrueMoney Wallet" : (BANKS[qr.bank] || "ธนาคารรหัส " + qr.bank))} · เลขอ้างอิง ${esc(qr.ref)}</div><div class="shimmer"></div>`;
+    }
+    // 2) AI reads the printed text (amount, date, names)
+    try {
+      const r = await api("read_slip", {image: c.b64, media_type: "image/jpeg", qr_bank: qr?.bank || "", qr_ref: qr?.ref || ""});
+      const s = r.slip || {};
+      $("#pfScan")?.classList.remove("scan");
+      const warn = [];
+      if (s.is_slip === false && !qr) warn.push("รูปนี้อาจไม่ใช่สลิปโอนเงิน");
+      if (s.amount){ $("#pfAmt").value = s.amount; syncSvc(); }
+      if (s.sender_name) $("#pfSender").value = s.sender_name;
+      if (s.bank && !$("#pfBank").value) $("#pfBank").value = s.bank;
+      if (s.ref && !$("#pfRef").value) $("#pfRef").value = s.ref;
+      if (s.date && s.time) $("#pfAt").value = `${s.date}T${s.time}`;
+      else if (s.date) $("#pfAt").value = `${s.date}T${(localDT().split("T")[1])}`;
+      if (s.date && s.date !== bkk(0)) warn.push(`สลิปลงวันที่ ${new Date(s.date + "T00:00").toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"numeric"})} ไม่ใช่วันนี้`);
+      if (!$("#pfName").value && s.sender_name) $("#pfName").value = s.sender_name;
+      if (r.duplicate) warn.unshift(`สลิปนี้บันทึกไปแล้ว (รายการ #${r.duplicate.id} ยอด ${money(r.duplicate.amount)} บาท) ห้ามบันทึกซ้ำ`);
+      const box = rb(); if (!box) return;
+      box.className = "readbox " + (r.duplicate ? "warn" : warn.length ? "warn" : s.amount ? "ok" : "warn");
+      box.innerHTML = (s.amount ? `<b>อ่านได้ ${money(s.amount)} บาท</b>` : `<b>อ่านยอดเงินไม่ได้</b><div>กรอกยอดเงินเองได้เลย</div>`)
+        + (s.sender_name ? `<div>จาก: ${esc(s.sender_name)}${s.bank ? " · " + esc(s.bank) : ""}</div>` : "")
+        + (s.receiver_name ? `<div>เข้า: ${esc(s.receiver_name)}${s.receiver_account ? " · " + esc(s.receiver_account) : ""}</div>` : "")
+        + (s.date_text || s.time ? `<div>เวลาในสลิป: ${esc(s.date_text || "")} ${esc(s.time || "")}</div>` : "")
+        + (qr ? `<div>QR ยืนยันเลขอ้างอิง ✓</div>` : "")
+        + warn.map(w => `<div>⚠️ ${esc(w)}</div>`).join("")
+        + `<div style="opacity:.75;margin-top:4px">ตรวจยอดให้ตรงกับสลิปก่อนกดบันทึก</div>`;
+    } catch(err){
+      $("#pfScan")?.classList.remove("scan");
+      const box = rb(); if (box){ box.className = "readbox warn"; box.innerHTML = qr ? `<b>ได้เลขอ้างอิงจาก QR แล้ว ✓</b><div>อ่านยอดเงินอัตโนมัติไม่ได้ กรอกยอดเองได้เลย</div>` : `<b>อ่านสลิปอัตโนมัติไม่ได้</b><div>กรอกยอดเงินเองได้เลย</div>`; }
+    }
+  }
+  document.querySelectorAll("#mseg button").forEach(b => b.addEventListener("click", () => setM(b.dataset.m)));
+  // ---- multi-service picker ----
+  const sel = {}; // name -> qty
+  const drawSvc = () => {
+    $("#svcPick").innerHTML = MENU.map((m, i) => {
+      const on = !!sel[m.n];
+      return `<span class="svc-chip" role="button" tabindex="0" data-si="${i}" aria-pressed="${on}">${esc(m.n)} <small>${m.per ? `${m.p}/เล็บ` : m.p}</small>${on && m.per ? `<span class="qty"><button type="button" data-q="-1" data-si="${i}" aria-label="ลดจำนวนเล็บ">−</button><b>${sel[m.n]}</b><button type="button" data-q="1" data-si="${i}" aria-label="เพิ่มจำนวนเล็บ">+</button></span>` : ""}</span>`;
+    }).join("");
+    syncSvc();
+  };
+  const syncSvc = () => {
+    const parts = MENU.filter(m => sel[m.n]).map(m => m.per ? `${m.n} ${sel[m.n]} เล็บ` : m.n);
+    const other = $("#pfSvcOther").value.trim(); if (other) parts.push(other);
+    $("#pfSvc").value = parts.join(", ");
+    const total = MENU.reduce((t, m) => t + (sel[m.n] ? m.p * (m.per ? sel[m.n] : 1) : 0), 0);
+    const amt = Number(String($("#pfAmt").value).replace(/[, ]/g, "")) || 0;
+    const box = $("#svcSum");
+    if (!parts.length){ box.innerHTML = `<span class="meta" style="margin:0">ยังไม่ได้เลือกบริการ</span>`; return; }
+    box.innerHTML = `<span>${parts.length} รายการ · ราคาตามเมนู <b>${money(total)}</b> บาท${other ? " + อื่น ๆ" : ""}</span>`
+      + (total && amt && Math.abs(amt - total) >= 1 && !other ? `<span class="warnamt">ยอดรับ ${money(amt)} ${amt > total ? "มากกว่า" : "น้อยกว่า"}เมนู ${money(Math.abs(amt - total))}</span>` : "")
+      + (total && !amt ? `<button type="button" class="qb" id="useTotal">ใช้ยอด ${money(total)}</button>` : "");
+    const u = $("#useTotal"); if (u) u.addEventListener("click", () => { $("#pfAmt").value = total; syncSvc(); });
+  };
+  const preset = txt => {
+    Object.keys(sel).forEach(k => delete sel[k]);
+    let rest = String(txt || "");
+    for (const m of MENU) for (const a of [m.n, ...(m.alias || [])]) if (rest.includes(a)){ sel[m.n] = m.per ? 2 : 1; rest = rest.replace(a, ""); break; }
+    rest = rest.replace(/[+,·]/g, " ").replace(/\s+/g, " ").trim();
+    $("#pfSvcOther").value = rest.length > 1 ? rest : "";
+    drawSvc();
+  };
+  $("#svcPick").addEventListener("click", e => {
+    const q = e.target.closest("[data-q]");
+    if (q){ e.stopPropagation(); const m = MENU[+q.dataset.si]; sel[m.n] = Math.max(1, Math.min(10, (sel[m.n] || 1) + Number(q.dataset.q))); drawSvc(); return; }
+    const c = e.target.closest(".svc-chip"); if (!c) return;
+    const m = MENU[+c.dataset.si];
+    if (sel[m.n]) delete sel[m.n]; else sel[m.n] = m.per ? 2 : 1;
+    drawSvc();
+  });
+  $("#svcPick").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("svc-chip")){ e.preventDefault(); e.target.click(); } });
+  $("#pfSvcOther").addEventListener("input", syncSvc);
+  $("#pfAmt").addEventListener("input", syncSvc);
+  preset(booking?.service || "");
+  document.querySelectorAll("[data-amt]").forEach(b => b.addEventListener("click", () => { $("#pfAmt").value = b.dataset.amt; syncSvc(); }));
+  const bk = $("#pfBk"); if (bk) bk.addEventListener("change", () => { const b = data.bookings.find(x => x.id === Number(bk.value)); if (b){ $("#pfName").value = b.nickname; preset(b.service); } });
+  setM(m);
+  if (pick) setTimeout(() => $("#pfFile")?.click(), 250);
+  $("#payForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(e.target).entries());
+    const amount = Number(String(f.amount).replace(/[, ]/g, ""));
+    if (!(amount > 0)){ $("#pfErr").innerHTML = `<div class="err">กรอกยอดเงินให้ถูกต้อง</div>`; return; }
+    const btn = e.target.querySelector("button[type=submit]"); btn.disabled = true; btn.textContent = "กำลังบันทึก…";
+    const bid = booking ? booking.id : (f.booking_id ? Number(f.booking_id) : null);
+    try {
+      const r = await api("add_payment", {
+        amount, method: m, booking_id: bid, customer_name: f.customer_name, service: f.service, note: f.note,
+        paid_at: f.paid_at ? new Date(f.paid_at).toISOString() : "", slip: slipB64 || "",
+        sender_name: f.sender_name || "", bank: f.bank || "", slip_ref: f.slip_ref || "",
+        mark_done: !!($("#pfDone") && $("#pfDone").checked),
+      });
+      payments.unshift({...r.payment, has_slip: !!slipB64});
+      $("#shBody").innerHTML = `<div class="success"><svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45"/><path d="M30 52l13 13 27-29"/></svg><b>${money(amount)} บาท</b><div class="meta">บันทึกรับเงินแล้ว · ${esc(m)}</div></div>`;
+      chime();
+      setTimeout(() => { closeSheet(); renderPay(); load(); }, 1500);
+    } catch(err){
+      btn.disabled = false; btn.textContent = "บันทึกรับเงิน";
+      if (err.message !== "auth") $("#pfErr").innerHTML = `<div class="err">${esc(err.message)}</div>`;
+    }
+  });
+}
+
+/* ---------- finance ---------- */
+let fin = null, period = "day", selKey = null;
+const COLORS = {"เงินสด":"#4fbf98","โอน/พร้อมเพย์":"#9a8cf0","บัตร":"#f2a65e"};
+const ud = s => { const [y,m,d] = s.split("-").map(Number); return new Date(Date.UTC(y, m-1, d)); };
+const fmt = dt => dt.toISOString().slice(0,10);
+const addD = (s, n) => { const d = ud(s); d.setUTCDate(d.getUTCDate() + n); return fmt(d); };
+const weekOf = s => { const d = ud(s); const dow = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - dow); return fmt(d); };
+const keyOf = (p, per) => { const d = dkey(p.paid_at); return per === "day" ? d : per === "week" ? weekOf(d) : per === "month" ? d.slice(0,7) : d.slice(0,4); };
+const prevKey = (k, per) => {
+  if (per === "day") return addD(k, -1); if (per === "week") return addD(k, -7);
+  if (per === "month"){ let [y, m] = k.split("-").map(Number); m--; if (!m){ m = 12; y--; } return `${y}-${String(m).padStart(2,"0")}`; }
+  return String(Number(k) - 1);
+};
+const curKey = per => keyOf({paid_at: new Date().toISOString()}, per);
+const thM = (m, len = "short") => new Date(Date.UTC(2020, m-1, 15)).toLocaleDateString("th-TH",{month:len, timeZone:"UTC"});
+function keyLabel(k, per, long){
+  if (per === "day"){ const d = ud(k); return long ? d.toLocaleDateString("th-TH",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"}) : String(d.getUTCDate()); }
+  if (per === "week"){ const a = ud(k), b = ud(addD(k, 6)); const f = d => `${d.getUTCDate()} ${thM(d.getUTCMonth()+1)}`; return long ? `${f(a)} – ${f(b)}` : f(a); }
+  if (per === "month"){ const [y, m] = k.split("-").map(Number); return long ? `${thM(m,"long")} ${y + 543}` : thM(m); }
+  return String(Number(k) + 543);
+}
+function series(per){
+  const n = per === "day" ? 14 : per === "week" ? 12 : per === "month" ? 12 : 0;
+  const keys = []; let k = curKey(per);
+  if (per === "year"){ const ys = new Set((fin?.payments||[]).map(p => keyOf(p, "year"))); ys.add(k); const min = Math.min(...[...ys].map(Number), Number(k) - 2); for (let y = min; y <= Number(k); y++) keys.push(String(y)); return keys; }
+  for (let i = 0; i < n; i++){ keys.unshift(k); k = prevKey(k, per); }
+  return keys;
+}
+function sums(per){ const map = {}; for (const p of fin.payments){ const k = keyOf(p, per); (map[k] ||= {t:0, c:0}); map[k].t += p.amount; map[k].c++; } return map; }
+
+async function loadFinance(){
+  if (!fin) $("#chart").innerHTML = `<text x="320" y="130" text-anchor="middle">กำลังโหลด…</text>`;
+  try { fin = await api("finance"); renderFin(true); }
+  catch(e){ if (e.message !== "auth") $("#chart").innerHTML = `<text x="320" y="130" text-anchor="middle">${esc(e.message)}</text>`; }
+}
+function movePInk(){
+  const b = $(`#pseg button[data-p="${period}"]`), ink = $("#pseg .ink");
+  if (!b || !b.offsetWidth) return; ink.style.left = b.offsetLeft + "px"; ink.style.width = b.offsetWidth + "px";
+}
+document.querySelectorAll("#pseg button").forEach(b => b.addEventListener("click", () => {
+  period = b.dataset.p; selKey = null;
+  document.querySelectorAll("#pseg button").forEach(x => x.setAttribute("aria-pressed", x === b)); movePInk();
+  if (fin) renderFin(true);
+}));
+
+function renderFin(replay){
+  movePInk();
+  const keys = series(period), S = sums(period);
+  if (!selKey || !keys.includes(selKey)) selKey = keys[keys.length - 1];
+  const cur = S[selKey] || {t:0, c:0}, pk = prevKey(selKey, period), prev = S[pk] || {t:0, c:0};
+  const isNow = selKey === curKey(period);
+  const word = {day:["วันนี้","เมื่อวาน"], week:["สัปดาห์นี้","สัปดาห์ก่อน"], month:["เดือนนี้","เดือนก่อน"], year:["ปีนี้","ปีก่อน"]}[period];
+  $("#finLbl").textContent = isNow ? `รายได้${word[0]}` : `รายได้ ${keyLabel(selKey, period, true)}`;
+  if (replay) $("#finTotal").dataset.v = 0;
+  countUp($("#finTotal"), Math.round(cur.t * 100) / 100);
+  const d = $("#finDelta");
+  if (prev.t > 0){ const pct = Math.round((cur.t - prev.t) / prev.t * 100); d.className = "delta " + (pct >= 0 ? "up" : "down"); d.textContent = `${pct >= 0 ? "▲" : "▼"} ${Math.abs(pct)}%`; }
+  else { d.className = "delta"; d.textContent = cur.t ? "ใหม่ ✨" : "–"; }
+  $("#finCmp").textContent = `${isNow ? word[1] : "ช่วงก่อนหน้า"} ${money(prev.t)} บาท`;
+  $("#kCount").textContent = cur.c.toLocaleString("th-TH");
+  $("#kAvg").textContent = cur.c ? money(Math.round(cur.t / cur.c)) : "0";
+  let best = null; for (const k of keys) if (S[k] && (!best || S[k].t > S[best].t)) best = k;
+  $("#kBest").textContent = best ? money(S[best].t) : "–";
+  $("#kBestL").textContent = best ? `สูงสุด: ${keyLabel(best, period, false)}${period === "day" ? " " + thM(ud(best).getUTCMonth()+1) : ""}` : "ยังไม่มีข้อมูล";
+  $("#chartTitle").textContent = {day:"รายได้ 14 วันล่าสุด", week:"รายได้ 12 สัปดาห์ล่าสุด", month:"รายได้ 12 เดือนล่าสุด", year:"รายได้รายปี"}[period];
+  drawChart(keys, S, replay);
+  const rows = fin.payments.filter(p => keyOf(p, period) === selKey);
+  const hint = keyLabel(selKey, period, true);
+  $("#donutHint").textContent = hint;
+  drawDonut(rows);
+  drawRankSvc(rows);
+  drawRank("#rankStaff", rows, p => p.staff_name || "ไม่ระบุ", 8);
+}
+function niceMax(v){ if (v <= 0) return 1000; const raw = v / 4, p = Math.pow(10, Math.floor(Math.log10(raw))), n = raw / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p * 4; }
+function drawChart(keys, S, replay){
+  const svg = $("#chart"), W = Math.max(300, Math.min(900, Math.round(svg.clientWidth || 640))), H = 260, L = 42, R = 6, T = 22, B = 30;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const vals = keys.map(k => S[k]?.t || 0), max = niceMax(Math.max(...vals) * 1.08);
+  const bw = (W - L - R) / keys.length, gap = Math.min(14, bw * .28), y = v => T + (H - T - B) * (1 - v / max);
+  let h = `<defs><linearGradient id="gBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9bcd3"/><stop offset="1" stop-color="#fbe4ee"/></linearGradient><linearGradient id="gSel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f06f9f"/><stop offset="1" stop-color="#b48cf2"/></linearGradient></defs>`;
+  for (let i = 0; i <= 4; i++){ const v = max * i / 4, yy = y(v); h += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="#efdfe3" stroke-dasharray="${i ? "3 4" : "0"}"/><text class="tick" x="${L - 8}" y="${yy + 4}" text-anchor="end">${v >= 1000 ? (v/1000).toLocaleString("th-TH",{maximumFractionDigits:1}) + "k" : v}</text>`; }
+  keys.forEach((k, i) => {
+    const v = vals[i], x = L + i * bw + gap / 2, w = bw - gap, yy = y(v), hh = Math.max(v ? 3 : 0, H - B - yy), sel = k === selKey;
+    h += `<rect class="bar" data-k="${k}" x="${x}" y="${H - B - hh}" width="${w}" height="${hh}" rx="${Math.min(8, w/2)}" fill="url(#${sel ? "gSel" : "gBar"})" style="transition-delay:${replay ? i * 40 : 0}ms"/>`;
+    h += `<rect data-k="${k}" x="${L + i * bw}" y="${T}" width="${bw}" height="${H - T - B}" fill="transparent" class="hit"/>`;
+    const show = bw >= 26 || i % 2 === (keys.length - 1) % 2 || sel;
+    if (show) h += `<text x="${x + w/2}" y="${H - 10}" text-anchor="middle" style="${sel ? "fill:#3a1d2b;font-weight:600" : ""}">${esc(keyLabel(k, period, false))}</text>`;
+    if (sel && v) h += `<text class="vl" x="${x + w/2}" y="${H - B - hh - 7}" text-anchor="middle">${money(Math.round(v))}</text>`;
+  });
+  if (!vals.some(v => v)) h += `<text x="${(W + L)/2}" y="${H/2}" text-anchor="middle" style="font-size:14px">ยังไม่มีรายการรับเงินในช่วงนี้ — เริ่มบันทึกที่เมนู “รับเงิน”</text>`;
+  svg.innerHTML = h;
+  if (replay){ svg.classList.remove("go"); void svg.getBoundingClientRect(); requestAnimationFrame(() => requestAnimationFrame(() => svg.classList.add("go"))); }
+  else svg.classList.add("go");
+}
+const tip = $("#tip");
+$("#chart").addEventListener("pointermove", e => {
+  const r = e.target.closest("[data-k]"); if (!r || !fin){ tip.classList.remove("show"); return; }
+  const k = r.dataset.k, s = sums(period)[k] || {t:0, c:0};
+  tip.innerHTML = `<b>${money(s.t)} บาท</b>${esc(keyLabel(k, period, true))} · ${s.c} รายการ`;
+  tip.style.left = Math.min(innerWidth - 220, e.clientX + 12) + "px"; tip.style.top = (e.clientY - 64) + "px"; tip.classList.add("show");
+});
+$("#chart").addEventListener("pointerleave", () => tip.classList.remove("show"));
+$("#chart").addEventListener("click", e => { const r = e.target.closest("[data-k]"); if (!r) return; selKey = r.dataset.k; tip.classList.remove("show"); renderFin(false); });
+
+function drawDonut(rows){
+  const tot = rows.reduce((s, p) => s + p.amount, 0), C = 2 * Math.PI * 52;
+  const parts = Object.keys(COLORS).map(m => ({m, v: rows.filter(p => p.method === m).reduce((s, p) => s + p.amount, 0)}));
+  let off = 0, circles = "";
+  for (const p of parts){ const len = tot ? p.v / tot * C : 0; circles += `<circle class="seg2" cx="70" cy="70" r="52" stroke="${COLORS[p.m]}" stroke-dasharray="0 ${C}" data-len="${len}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)"/>`; off += len; }
+  $("#donut").innerHTML = `<svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="52" fill="none" stroke="#f1ecee" stroke-width="22"/>${circles}<text x="70" y="66" text-anchor="middle" style="font:600 20px Prompt,sans-serif;fill:#3a1d2b">${rows.length}</text><text x="70" y="86" text-anchor="middle" style="font:12px 'IBM Plex Sans Thai';fill:#7b5b69">รายการ</text></svg>
+    <div class="legend">${parts.map(p => `<div><i style="background:${COLORS[p.m]}"></i>${p.m === "โอน/พร้อมเพย์" ? "โอน / พร้อมเพย์" : p.m}<b>${tot ? Math.round(p.v / tot * 100) : 0}%</b></div><div class="meta" style="margin:-6px 0 0 20px">${money(p.v)} บาท</div>`).join("")}</div>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll("#donut .seg2").forEach(c => c.setAttribute("stroke-dasharray", `${c.dataset.len} ${C}`))));
+}
+
+function svcParts(txt){
+  const parts = String(txt || "").split(/\s*,\s*/).filter(Boolean);
+  return parts.map(t => { const m = MENU.find(x => t.startsWith(x.n) || (x.alias || []).some(a => t.startsWith(a)));
+    const q = m && m.per ? (Number((t.match(/(\d+)\s*เล็บ/) || [])[1]) || 1) : 1;
+    return {name: m ? m.n : t, w: m ? m.p * q : 0}; });
+}
+function drawRankSvc(rows){
+  const m = {};
+  for (const p of rows){
+    const parts = svcParts(p.service);
+    if (!parts.length){ m["ไม่ระบุบริการ"] = (m["ไม่ระบุบริการ"] || 0) + p.amount; continue; }
+    const W = parts.reduce((t, x) => t + x.w, 0);
+    for (const x of parts) m[x.name] = (m[x.name] || 0) + p.amount * (W ? x.w / W : 1 / parts.length);
+  }
+  const arr = Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, 6), top = arr[0]?.[1] || 1;
+  $("#rankSvc").innerHTML = arr.length ? arr.map(([k, v]) => `<div class="r"><span>${esc(k)}</span><b>${money(Math.round(v))}</b><div class="track"><div class="fill" data-w="${v / top * 100}"></div></div></div>`).join("") : `<div class="meta">ยังไม่มีข้อมูลในช่วงนี้</div>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll("#rankSvc .fill").forEach(f => f.style.width = f.dataset.w + "%")));
+}
+function drawRank(sel, rows, keyFn, n){
+  const m = {}; for (const p of rows){ const k = keyFn(p); m[k] = (m[k] || 0) + p.amount; }
+  const arr = Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, n), top = arr[0]?.[1] || 1;
+  $(sel).innerHTML = arr.length ? arr.map(([k, v]) => `<div class="r"><span>${esc(k)}</span><b>${money(v)}</b><div class="track"><div class="fill" data-w="${v / top * 100}"></div></div></div>`).join("") : `<div class="meta">ยังไม่มีข้อมูลในช่วงนี้</div>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll(sel + " .fill").forEach(f => f.style.width = f.dataset.w + "%")));
+}
+function selRange(){
+  const k = selKey;
+  if (period === "day") return [k, k];
+  if (period === "week") return [k, addD(k, 6)];
+  if (period === "month"){ const [y, m] = k.split("-").map(Number); const last = new Date(Date.UTC(y, m, 0)).getUTCDate(); return [`${k}-01`, `${k}-${String(last).padStart(2,"0")}`]; }
+  return [`${k}-01-01`, `${k}-12-31`];
+}
+async function rangePayments(){ const [from, to] = selRange(); const r = await api("payments", {from, to}); return r.payments || []; }
+$("#finList").addEventListener("click", async () => {
+  openSheet(`รายการรับเงิน <small>${esc(keyLabel(selKey, period, true))}</small>`, `<div class="shimmer" style="height:60px"></div><div class="shimmer" style="height:60px"></div>`);
+  try {
+    const list = await rangePayments();
+    $("#shBody").innerHTML = list.length ? list.map((p, i) => `<div class="pay${p.voided ? " void" : ""}" style="animation-delay:${Math.min(i,12)*30}ms" data-fp="${p.id}" role="button" tabindex="0"><div class="mi ${MI[p.method]?.[0] || "cash"}">${MI[p.method]?.[1] || "฿"}</div><div><div class="nm">${esc(p.customer_name || p.sender_name || "ลูกค้า")}</div><div class="meta" style="margin:0">${esc(new Date(p.paid_at).toLocaleString("th-TH",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))} · ${esc(p.method)}</div></div><div class="amt">${money(p.amount)}<small>${esc(p.staff_name||"")}</small></div></div>`).join("") : `<div class="empty"><b>ไม่มีรายการ</b>ช่วงนี้ยังไม่มีการรับเงิน</div>`;
+    $("#shBody").querySelectorAll("[data-fp]").forEach(el => el.addEventListener("click", () => { const p = list.find(x => x.id === Number(el.dataset.fp)); if (p) openPayment(p); }));
+  } catch(e){ if (e.message !== "auth") $("#shBody").innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+});
+$("#finXls").addEventListener("click", async () => {
+  if (!window.XLSX){ toast("กำลังโหลดตัวสร้างไฟล์ ลองอีกครั้ง"); return; }
+  try {
+    const list = await rangePayments();
+    const rows = list.map(p => ({"รายการ":p.id,"วันที่":dkey(p.paid_at),"เวลา":hm(p.paid_at),"ยอดเงิน":Number(p.amount),"วิธีชำระ":p.method,"ลูกค้า":p.customer_name||"","บริการ":p.service||"","ผู้โอน":p.sender_name||"","ธนาคาร":p.bank||"","เลขอ้างอิง":p.slip_ref||"","มีสลิป":p.has_slip?"มี":"","คิว":p.booking_id||"","รับโดย":p.staff_name||"","สถานะ":p.voided?"ยกเลิก: "+(p.void_reason||""):"ปกติ","หมายเหตุ":p.note||""}));
+    const live = list.filter(p => !p.voided);
+    const sum = [{"หัวข้อ":"ช่วงเวลา","ค่า":keyLabel(selKey, period, true)},{"หัวข้อ":"ยอดรวม (บาท)","ค่า":live.reduce((s,p)=>s+Number(p.amount),0)},{"หัวข้อ":"จำนวนรายการ","ค่า":live.length},
+      ...Object.keys(COLORS).map(m => ({"หัวข้อ":m,"ค่า":live.filter(p=>p.method===m).reduce((s,p)=>s+Number(p.amount),0)}))];
+    const wb = XLSX.utils.book_new();
+    const ws1 = XLSX.utils.json_to_sheet(sum); ws1["!cols"] = [{wch:18},{wch:22}];
+    const ws2 = XLSX.utils.json_to_sheet(rows.length ? rows : [{"รายการ":"ไม่มีรายการ"}]);
+    ws2["!cols"] = [{wch:8},{wch:11},{wch:7},{wch:10},{wch:14},{wch:14},{wch:26},{wch:18},{wch:12},{wch:20},{wch:7},{wch:6},{wch:12},{wch:16},{wch:20}];
+    XLSX.utils.book_append_sheet(wb, ws1, "สรุป"); XLSX.utils.book_append_sheet(wb, ws2, "รายการรับเงิน");
+    XLSX.writeFile(wb, `SugarNail_รายได้_${selRange().join("_ถึง_")}.xlsx`);
+  } catch(e){ if (e.message !== "auth") toast("ดาวน์โหลดไม่สำเร็จ: " + e.message); }
+});
+
+/* boot */
+drawDots();
+try { const saved = localStorage.getItem(KEY) || sessionStorage.getItem(KEY); if (saved){ pin = saved; start(""); api("login").then(j => { $("#staffName").textContent = j.name; setRole(j.role); }).catch(() => {}); } } catch(e){}
+})();
+</script>
+</body>
+</html>
