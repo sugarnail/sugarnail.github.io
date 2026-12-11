@@ -987,7 +987,7 @@ const CANCEL_REASONS = {
 function openCancel(b, by){
   const canLine = b.line_user_id && b.line_user_id.startsWith("U");
   const isCust = by === "customer";
-  openSheet(`${isCust ? "🙋 ลูกค้าแจ้งยกเลิก" : "🏪 ร้านยกเลิก / ไม่รับคิว"} <small>คิว #${b.id} · ${esc(b.nickname)} · ${esc(thShort(b.booking_date))} ${esc(b.booking_time)} น.</small>`, `
+  openSheet(`ยกเลิกคิว <small>คิว #${b.id} · ${esc(b.nickname)} · ${esc(thShort(b.booking_date))} ${esc(b.booking_time)} น.</small>`, `
     <div class="seg" id="cxSeg" style="grid-template-columns:1fr 1fr">
       <button type="button" data-by="customer">🙋 ลูกค้ายกเลิก</button>
       <button type="button" data-by="shop">🏪 ร้านยกเลิก</button>
