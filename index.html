@@ -767,15 +767,15 @@ function card(b, isNow){
   const c = stCls(b.status), tel = String(b.phone||"").replace(/[^0-9+]/g,"");
   const src = b.source && b.source !== "LINE" ? `<span class="pill p-src">${esc(b.source)}</span>` : "";
   let q = "";
-  if (b.status === ST.wait) q = `<button class="qb ok" data-act="ok" data-id="${b.id}">✓ ยืนยันคิว</button><button class="qb no" data-act="cancel" data-id="${b.id}">ไม่รับ</button>`;
+  if (b.status === ST.wait) q = `<button class="qb ok" data-act="ok" data-id="${b.id}">✓ ยืนยันคิว</button><button class="qb no" data-act="cancel" data-id="${b.id}">ไม่รับคิว</button>`;
   else if (b.status === ST.ok) q = `<button class="qb ok" data-act="pay" data-id="${b.id}">฿ รับเงิน</button><button class="qb done" data-act="done" data-id="${b.id}">ทำเสร็จแล้ว</button>`;
   if (b.status === ST.done && !paidBooking(b.id)) q = `<button class="qb ok" data-act="pay" data-id="${b.id}">฿ รับเงิน</button>`;
   if (tel && b.status !== ST.cancel) q += `<a class="qb tel" href="tel:${esc(tel)}" data-stop="1">โทร</a>`;
   return `<article class="card s-${c}${isNow?" now":""}" data-open="${b.id}" tabindex="0" aria-label="คิว ${esc(b.nickname)} เวลา ${esc(b.booking_time)}">
     <div class="time">${esc(b.booking_time)}<small>#${b.id}</small></div>
-    <div><div class="cname">${esc(b.nickname)} <span class="pill p-${c}">${esc(b.status)}</span>${src}</div>
+    <div><div class="cname">${esc(b.nickname)} <span class="pill p-${c}">${esc(statusLabel(b))}</span>${src}</div>
       <div class="svc">${esc(b.service)}</div>
-      <div class="meta">${b.phone?esc(b.phone)+" · ":""}${b.display_name?"LINE: "+esc(b.display_name):b.source==="LINE"?"LINE":"บันทึกโดยพนักงาน"}${b.note?" · "+esc(b.note):""}</div></div>
+      <div class="meta">${b.phone?esc(b.phone)+" · ":""}${b.display_name?"LINE: "+esc(b.display_name):b.source==="LINE"?"LINE":"บันทึกโดยพนักงาน"}${b.note?" · "+esc(b.note):""}${b.status === ST.cancel && b.cancel_reason ? " · เหตุผลยกเลิก: " + esc(b.cancel_reason) : ""}</div></div>
     ${q?`<div class="quick">${q}</div>`:""}
   </article>`;
 }
@@ -822,7 +822,7 @@ async function quickAct(id, act){
   try {
     if (act === "ok") await setStatus(id, ST.ok, canLine);
     else if (act === "done") await setStatus(id, ST.done, false);
-    else if (act === "cancel") openBooking(id, true);
+    else if (act === "cancel") openCancel(b, "shop");
     else if (act === "pay") openPayForm({booking: b});
   } catch(e){ if (e.message !== "auth") toast("ทำรายการไม่สำเร็จ: " + e.message); }
 }
@@ -849,11 +849,11 @@ function openBooking(id, focusCancel){
   if (b.status !== ST.ok && b.status !== ST.done) acts.push(`<button class="qb ok" data-s="${ST.ok}">✓ ยืนยันคิว</button>`);
   if (b.status !== ST.done && b.status !== ST.cancel) acts.push(`<button class="qb done" data-s="${ST.done}">ทำเสร็จแล้ว</button>`);
   if (b.status !== ST.cancel && !paidBooking(b.id)) acts.push(`<button class="qb ok" data-pay="1">฿ รับเงิน</button>`);
-  if (b.status !== ST.cancel) acts.push(`<button class="qb no" data-s="${ST.cancel}">ยกเลิกคิว</button>`);
+  if (b.status !== ST.cancel){ acts.push(`<button class="qb no" data-cancel="customer">🙋 ลูกค้าแจ้งยกเลิก</button>`); acts.push(`<button class="qb no" data-cancel="shop">🏪 ร้านยกเลิก / ไม่รับคิว</button>`); }
   if (b.status === ST.cancel || b.status === ST.done) acts.push(`<button class="qb" data-s="${ST.wait}">กลับเป็นรอยืนยัน</button>`);
   openSheet(`${esc(b.nickname)} <small>คิว #${b.id} · ${esc(thDay(b.booking_date))} ${esc(b.booking_time)} น.</small>`, `
     <dl class="kv">
-      <dt>สถานะ</dt><dd><span class="pill p-${stCls(b.status)}">${esc(b.status)}</span></dd>
+      <dt>สถานะ</dt><dd><span class="pill p-${stCls(b.status)}">${esc(statusLabel(b))}</span>${b.status === ST.cancel && (b.cancel_reason || b.cancelled_by_staff) ? `<div class="meta">${b.cancel_reason ? "เหตุผล: " + esc(b.cancel_reason) : ""}${b.cancelled_by_staff ? ` · บันทึกโดย ${esc(b.cancelled_by_staff)}` : ""}</div>` : ""}</dd>
       <dt>บริการ</dt><dd>${esc(b.service)}</dd>
       <dt>เบอร์โทร</dt><dd>${b.phone?`<a href="tel:${esc(tel)}" style="color:var(--rose);font-weight:600">${esc(b.phone)}</a>`:"-"}</dd>
       <dt>ช่องทาง</dt><dd>${esc(b.source||"LINE")}${b.display_name?` · ${esc(b.display_name)}`:""}</dd>
@@ -876,7 +876,7 @@ function openBooking(id, focusCancel){
     try { const r = await api("edit_note", {id, note: $("#shNote").value}); const i = data.bookings.findIndex(x => x.id === id); data.bookings[i] = r.booking; render(); toast("บันทึกหมายเหตุแล้ว"); }
     catch(e){ if (e.message !== "auth") toast("บันทึกไม่สำเร็จ: " + e.message); }
   });
-  if (focusCancel) setTimeout(() => { const c = $("#shBody [data-s='ยกเลิก']"); c && c.focus(); }, 80);
+  $("#shBody").querySelectorAll("[data-cancel]").forEach(btn => btn.addEventListener("click", () => openCancel(b, btn.dataset.cancel)));
 }
 function openChat(c){
   const nb = data.bookings.filter(b => b.line_user_id === c.line_user_id);
@@ -970,6 +970,64 @@ async function scanSlipQR(file){
   return null;
 }
 
+
+
+/* ---------- cancellations: customer vs shop ---------- */
+const statusLabel = b => b.status === ST.cancel ? (b.cancel_by === "shop" ? "ร้านยกเลิก" : b.cancel_by === "customer" ? "ลูกค้ายกเลิก" : "ยกเลิก") : b.status;
+function thShort(iso){ const [y, m, d] = iso.split("-").map(Number); return new Date(Date.UTC(y, m-1, d)).toLocaleDateString("th-TH",{weekday:"short", day:"numeric", month:"short", timeZone:"UTC"}); }
+function cancelMessage(b, by, reason){
+  const when = `${thShort(b.booking_date)} เวลา ${b.booking_time} น.`;
+  if (by === "customer") return `รับทราบการยกเลิกคิวค่ะ คุณ${b.nickname} 🙏\nคิว #${b.id} ${when} ยกเลิกเรียบร้อยแล้วนะคะ\n\nไว้สะดวกเมื่อไร ทักมาจองคิวใหม่ได้ตลอดเลยค่ะ 💗`;
+  return `ขออภัยค่ะ คุณ${b.nickname} 🙏\nร้านไม่สามารถรับคิว #${b.id} ${when} ได้${reason ? `\nเนื่องจาก${reason}` : ""}\n\nรบกวนแจ้งวันเวลาอื่นที่สะดวก เดี๋ยวแอดมินช่วยหาคิวใหม่ให้นะคะ 💅`;
+}
+const CANCEL_REASONS = {
+  customer: ["ติดธุระ", "ไม่สบาย", "ขอเลื่อนไปวันอื่น", "เดินทางไม่สะดวก", "เปลี่ยนใจ"],
+  shop: ["คิวเต็ม", "ช่างไม่ว่าง", "ร้านปิดวันนั้น", "เวลานี้ไม่สะดวก"],
+};
+function openCancel(b, by){
+  const canLine = b.line_user_id && b.line_user_id.startsWith("U");
+  const isCust = by === "customer";
+  openSheet(`${isCust ? "🙋 ลูกค้าแจ้งยกเลิก" : "🏪 ร้านยกเลิก / ไม่รับคิว"} <small>คิว #${b.id} · ${esc(b.nickname)} · ${esc(thShort(b.booking_date))} ${esc(b.booking_time)} น.</small>`, `
+    <div class="seg" id="cxSeg" style="grid-template-columns:1fr 1fr">
+      <button type="button" data-by="customer">🙋 ลูกค้ายกเลิก</button>
+      <button type="button" data-by="shop">🏪 ร้านยกเลิก</button>
+    </div>
+    <div class="sect" style="margin-top:4px">เหตุผล (ไม่บังคับ)</div>
+    <div class="quickamt" id="cxChips"></div>
+    <label class="field"><input id="cxReason" maxlength="200" placeholder="พิมพ์เหตุผลเพิ่มเติม"></label>
+    ${canLine ? `<label class="notify"><input type="checkbox" id="cxNotify" checked> ส่งข้อความแจ้งลูกค้าทาง LINE</label>
+      <div class="sect">ข้อความที่ลูกค้าจะได้รับ</div>
+      <div class="bubbles" style="margin-bottom:14px"><div class="bb a" id="cxPreview"></div></div>`
+      : `<p class="meta" style="margin:0 0 14px">คิวนี้ไม่ได้จองผ่าน LINE ระบบจะไม่ส่งข้อความหาลูกค้า</p>`}
+    <div id="cxErr"></div>
+    <button class="btn primary" id="cxGo" style="width:100%;justify-content:center;height:52px;font-size:16px"></button>`);
+  const draw = () => {
+    document.querySelectorAll("#cxSeg button").forEach(x => x.setAttribute("aria-pressed", x.dataset.by === by));
+    $("#cxChips").innerHTML = CANCEL_REASONS[by].map(r => `<button type="button" data-r="${esc(r)}">${esc(r)}</button>`).join("");
+    $("#cxGo").textContent = by === "customer" ? "บันทึกว่าลูกค้ายกเลิก" : "ยืนยันร้านยกเลิกคิวนี้";
+    preview();
+  };
+  const preview = () => {
+    const pv = $("#cxPreview"); if (!pv) return;
+    const on = $("#cxNotify").checked;
+    pv.textContent = on ? cancelMessage(b, by, $("#cxReason").value.trim()) : "(ไม่ส่งข้อความ)";
+    pv.style.opacity = on ? 1 : .5;
+  };
+  document.querySelectorAll("#cxSeg button").forEach(x => x.addEventListener("click", () => { by = x.dataset.by; draw(); }));
+  $("#cxChips").addEventListener("click", e => { const c = e.target.closest("[data-r]"); if (!c) return; $("#cxReason").value = c.dataset.r; preview(); });
+  $("#cxReason").addEventListener("input", preview);
+  $("#cxNotify")?.addEventListener("change", preview);
+  draw();
+  $("#cxGo").addEventListener("click", async () => {
+    const btn = $("#cxGo"); btn.disabled = true;
+    try {
+      const r = await api("set_status", {id: b.id, status: ST.cancel, cancel_by: by, reason: $("#cxReason").value.trim(), notify: !!($("#cxNotify") && $("#cxNotify").checked)});
+      const i = data.bookings.findIndex(x => x.id === b.id); if (i >= 0) data.bookings[i] = r.booking;
+      render(); closeSheet();
+      toast((by === "customer" ? "บันทึกว่าลูกค้ายกเลิกแล้ว" : "ร้านยกเลิกคิวแล้ว") + (r.notified ? " · แจ้งลูกค้าทาง LINE แล้ว" : ""));
+    } catch(e){ btn.disabled = false; if (e.message !== "auth") $("#cxErr").innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+  });
+}
 
 /* ---------- roles & team ---------- */
 const ROLE_TH = {
